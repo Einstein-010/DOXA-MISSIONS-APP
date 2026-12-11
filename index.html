@@ -1,0 +1,3548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0B0F19" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="DOXA Missions" />
+  <title>DOXA MISSIONS FOLLOW-UP APP</title>
+
+  <!-- Static Inline PWA Manifest for Instant Chrome & Android Loading -->
+  <link
+    rel="manifest"
+    href="data:application/manifest+json,%7B%22name%22%3A%22DOXA%20MISSIONS%20FOLLOW-UP%20APP%22%2C%22short_name%22%3A%22DOXA%20Missions%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230B0F19%22%2C%22theme_color%22%3A%22%230B0F19%22%7D"
+  />
+
+  <!-- DOXA MISSIONS TEAM Shield App Icon -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='26' fill='%230B0F19'/%3E%3Cpath d='M24 16 H96 V66 L60 106 L24 66 Z' fill='none' stroke='%23D4A359' stroke-width='5' stroke-linejoin='round'/%3E%3Ctext x='60' y='54' text-anchor='middle' fill='%23FFFFFF' font-family='Arial,sans-serif' font-weight='900' font-size='22'%3EDOXA%3C/text%3E%3Ccircle cx='60' cy='46' r='11' fill='none' stroke='%23DC2626' stroke-width='2.5'/%3E%3Ctext x='60' y='73' text-anchor='middle' fill='%23F8FAFC' font-family='Arial,sans-serif' font-weight='800' font-size='10'%3EMISSIONS%3C/text%3E%3C/svg%3E"
+  />
+  <link
+    rel="apple-touch-icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='26' fill='%230B0F19'/%3E%3Cpath d='M24 16 H96 V66 L60 106 L24 66 Z' fill='none' stroke='%23D4A359' stroke-width='5' stroke-linejoin='round'/%3E%3Ctext x='60' y='54' text-anchor='middle' fill='%23FFFFFF' font-family='Arial,sans-serif' font-weight='900' font-size='22'%3EDOXA%3C/text%3E%3Ccircle cx='60' cy='46' r='11' fill='none' stroke='%23DC2626' stroke-width='2.5'/%3E%3Ctext x='60' y='73' text-anchor='middle' fill='%23F8FAFC' font-family='Arial,sans-serif' font-weight='800' font-size='10'%3EMISSIONS%3C/text%3E%3C/svg%3E"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Chart.js for Supervisor & Creator Analytics -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+      overflow-x: hidden;
+    }
+
+    #doxaAppWatermark {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      user-select: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    #doxaAppWatermarkSvg {
+      width: min(62vw, 440px);
+      height: auto;
+      opacity: 0.045;
+      transform: rotate(-8deg);
+    }
+
+    .app-layer {
+      position: relative;
+      z-index: 1;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+
+  <!-- SUBTLE DOXA MISSIONS TEAM WATERMARK -->
+  <div id="doxaAppWatermark" aria-hidden="true">
+    <svg id="doxaAppWatermarkSvg" viewBox="0 0 320 340" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="320" height="340" rx="28" fill="#0B0F19" />
+      <path d="M52 34 H268 V186 L160 306 L52 186 Z" fill="none" stroke="#D4A359" stroke-width="8" stroke-linejoin="round" />
+      <text x="86" y="132" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="900" font-size="42">D</text>
+      <circle cx="144" cy="118" r="22" fill="none" stroke="#64748B" stroke-width="5" />
+      <path d="M144 102 C148 110 153 115 153 122 C153 128 149 132 144 132 C139 132 135 128 135 122 C135 117 139 113 142 109 Z" fill="#DC2626" />
+      <text x="172" y="132" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="900" font-size="42">XA</text>
+      <text x="160" y="176" text-anchor="middle" fill="#F8FAFC" font-family="Arial, sans-serif" font-weight="900" font-size="25">MISSIONS</text>
+      <text x="160" y="203" text-anchor="middle" fill="#F8FAFC" font-family="Arial, sans-serif" font-weight="900" font-size="25">TEAM</text>
+      <path d="M40 228 Q160 202 280 228 L272 256 Q160 232 48 256 Z" fill="#0B0F19" stroke="#D4A359" stroke-width="3.5" />
+      <text x="160" y="242" text-anchor="middle" fill="#F8FAFC" font-family="Georgia, serif" font-style="italic" font-size="13.5">Upholding The Ministry of Reconciliation</text>
+      <text x="160" y="274" text-anchor="middle" fill="#E2E8F0" font-family="Georgia, serif" font-style="italic" font-size="14">2 Cor. 5:18</text>
+    </svg>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SCREEN 1: ACCESS CODE LOGIN & APP INSTALL GATE                        -->
+  <!-- ===================================================================== -->
+  <section id="loginGateScreen" class="app-layer flex-1 flex items-center justify-center p-4 sm:p-6">
+    <div class="w-full max-w-md bg-white/95 backdrop-blur rounded-3xl border border-slate-200 shadow-xl p-6 sm:p-8 space-y-6">
+      <div class="flex flex-col items-center text-center space-y-3">
+        <div class="w-16 h-16 rounded-2xl bg-[#0B0F19] border-2 border-amber-500/70 flex items-center justify-center shadow-md">
+          <svg viewBox="0 0 120 128" class="w-14 h-14" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 10 H102 V68 L60 116 L18 68 Z" fill="none" stroke="#D4A359" stroke-width="5" stroke-linejoin="round" />
+            <text x="27" y="52" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="900" font-size="18">D</text>
+            <circle cx="52" cy="46" r="10" fill="none" stroke="#94A3B8" stroke-width="2.5" />
+            <path d="M52 39 C54 43 56 45 56 48 C56 51 54 53 52 53 C50 53 48 51 48 48 C48 46 50 44 51 42 Z" fill="#DC2626" />
+            <text x="64" y="52" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="900" font-size="18">XA</text>
+            <text x="60" y="72" text-anchor="middle" fill="#F8FAFC" font-family="Arial, sans-serif" font-weight="800" font-size="10.5">MISSIONS</text>
+            <text x="60" y="84" text-anchor="middle" fill="#F8FAFC" font-family="Arial, sans-serif" font-weight="800" font-size="10.5">TEAM</text>
+            <text x="60" y="98" text-anchor="middle" fill="#E2E8F0" font-family="Georgia, serif" font-style="italic" font-size="7.5">2 Cor. 5:18</text>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-xl font-extrabold tracking-tight text-slate-900">
+            DOXA MISSIONS FOLLOW-UP APP
+          </h1>
+          <p class="text-xs text-slate-500 mt-0.5">
+            Upholding The Ministry of Reconciliation &bull; 2 Cor. 5:18
+          </p>
+        </div>
+      </div>
+
+      <form onsubmit="handleAccessCodeLogin(event)" class="space-y-4">
+        <div>
+          <label for="accessCodeInput" class="block text-xs font-extrabold uppercase tracking-wider text-slate-700 mb-1.5">
+            Enter Your Personal Access Code
+          </label>
+          <input
+            id="accessCodeInput"
+            type="password"
+            autocomplete="off"
+            required
+            placeholder="e.g. DOXA-XXX-000"
+            class="w-full rounded-2xl border border-slate-300 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-200 px-4 py-3.5 text-center text-base font-mono font-bold tracking-widest uppercase bg-slate-50 focus:bg-white outline-none"
+          />
+        </div>
+
+        <div id="loginErrorBox" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2.5 text-xs font-semibold text-rose-800 text-center"></div>
+
+        <button
+          type="submit"
+          class="w-full py-3.5 rounded-2xl text-sm font-extrabold bg-indigo-600 hover:bg-indigo-700 text-white shadow-md transition cursor-pointer"
+        >
+          Unlock Workspace
+        </button>
+      </form>
+
+      <div class="pt-3 border-t border-slate-100 space-y-2.5 text-center">
+        <button
+          id="installAppBtnLogin"
+          type="button"
+          onclick="triggerPwaInstall()"
+          class="w-full py-2.5 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 text-amber-300 transition cursor-pointer"
+        >
+          Install App on Device Home Screen
+        </button>
+        <p class="text-[11px] text-slate-500 leading-relaxed">
+          <strong>To install on Android / PC:</strong> Open this page in <strong>Google Chrome</strong>, tap menu (<strong>&#8942;</strong>) &rarr; <strong>Add to Home screen / Install app</strong>. Every user installs the same app and enters their unique code.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SCREEN 2: AUTHENTICATED ROLE-BASED WORKSPACE                          -->
+  <!-- ===================================================================== -->
+  <div id="authenticatedWorkspace" class="hidden flex-1 flex flex-col">
+
+    <header class="app-layer sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-[#0B0F19] border border-amber-500/50 flex items-center justify-center shrink-0">
+            <svg viewBox="0 0 120 128" class="w-9 h-9" xmlns="http://www.w3.org/2000/svg">
+              <path d="M18 10 H102 V68 L60 116 L18 68 Z" fill="none" stroke="#D4A359" stroke-width="5" stroke-linejoin="round" />
+              <text x="27" y="52" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="900" font-size="18">D</text>
+              <circle cx="52" cy="46" r="10" fill="none" stroke="#94A3B8" stroke-width="2.5" />
+              <path d="M52 39 C54 43 56 45 56 48 C56 51 54 53 52 53 C50 53 48 51 48 48 C48 46 50 44 51 42 Z" fill="#DC2626" />
+              <text x="64" y="52" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="900" font-size="18">XA</text>
+              <text x="60" y="72" text-anchor="middle" fill="#F8FAFC" font-family="Arial, sans-serif" font-weight="800" font-size="10.5">MISSIONS</text>
+              <text x="60" y="84" text-anchor="middle" fill="#F8FAFC" font-family="Arial, sans-serif" font-weight="800" font-size="10.5">TEAM</text>
+              <text x="60" y="98" text-anchor="middle" fill="#E2E8F0" font-family="Georgia, serif" font-style="italic" font-size="7.5">2 Cor. 5:18</text>
+            </svg>
+          </div>
+
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-sm sm:text-base font-extrabold tracking-tight text-slate-900 truncate">
+                DOXA MISSIONS FOLLOW-UP APP
+              </span>
+              <span id="roleHeaderBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-indigo-100 text-indigo-800 border border-indigo-200">
+                Caller
+              </span>
+            </div>
+            <p id="roleHeaderSubtitle" class="text-xs text-slate-500 truncate"></p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 flex-wrap">
+          <button
+            id="installAppBtnHeader"
+            type="button"
+            onclick="triggerPwaInstall()"
+            class="px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300 cursor-pointer"
+          >
+            Install App
+          </button>
+          <button
+            id="notifBellBtn"
+            type="button"
+            onclick="toggleDueNotificationsDrawer()"
+            class="relative px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 cursor-pointer inline-flex items-center gap-1.5"
+            title="Follow-up & 2-month reassignment alerts"
+          >
+            <span>Alerts</span>
+            <span id="notifBadgeCount" class="hidden px-1.5 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-600 text-white">0</span>
+          </button>
+          <button
+            type="button"
+            onclick="syncFromBackend(true)"
+            class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 cursor-pointer"
+          >
+            Sync Now
+          </button>
+          <button
+            type="button"
+            onclick="logoutSession()"
+            class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white cursor-pointer"
+          >
+            Switch Code / Logout
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ALERTS DRAWER: NEXT-DAY PROMISED CHECK-UPS + 2-MONTH INACTIVE FIRST-TIMER REASSIGNMENTS -->
+    <div id="dueFollowUpBanner" class="app-layer hidden max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-4">
+      <div class="rounded-2xl border border-amber-300 bg-amber-50/95 p-4 shadow-sm space-y-2.5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-amber-600 text-white">Action Required</span>
+            <h3 id="dueFollowUpHeading" class="text-xs sm:text-sm font-extrabold text-amber-950">
+              Follow-Up &amp; Auto-Reassigned First-Timer Alerts
+            </h3>
+          </div>
+          <div class="flex items-center gap-2">
+            <button
+              id="enableDeviceNotifBtn"
+              type="button"
+              onclick="requestDeviceNotificationPermission()"
+              class="px-3 py-1 rounded-lg text-[11px] font-bold bg-slate-900 text-amber-300 cursor-pointer"
+            >
+              Enable Phone Pop-Up Alerts
+            </button>
+            <button
+              type="button"
+              onclick="document.getElementById('dueFollowUpBanner').classList.add('hidden')"
+              class="text-xs font-bold text-amber-900 underline cursor-pointer"
+            >
+              Hide
+            </button>
+          </div>
+        </div>
+        <div id="dueFollowUpList" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+      </div>
+    </div>
+
+    <div id="appToastBanner" class="app-layer hidden max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-4">
+      <div class="rounded-2xl px-4 py-3 text-xs sm:text-sm font-semibold flex items-center justify-between gap-3 border bg-emerald-50 border-emerald-200 text-emerald-950">
+        <span id="appToastText"></span>
+        <button type="button" onclick="hideAppToast()" class="underline font-bold cursor-pointer">Dismiss</button>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- MODE A: CALLER VIEW                                                 -->
+    <!-- =================================================================== -->
+    <main id="callerModeMain" class="app-layer hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+        <!-- LEFT COLUMN: GLOBAL CONTACT DIRECTORY & ADD NEW CONTACT -->
+        <div class="lg:col-span-7 space-y-6">
+          <section class="bg-white/95 rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h2 class="text-base font-extrabold text-slate-900">
+                  1. Global Contact Check (Across All 5 Callers)
+                </h2>
+                <p class="text-xs text-slate-500">
+                  Search by <strong>Name</strong>, <strong>Phone Number</strong>, or <strong>Contact ID</strong> to view Evangelism &amp; First Timer history before logging a report.
+                </p>
+              </div>
+              <select id="callerCategoryFilter" onchange="renderCallerViews()" class="rounded-xl border border-slate-300 px-2.5 py-1.5 text-xs font-bold bg-white">
+                <option value="ALL">All Categories</option>
+                <option value="First Timer">First Timers Only</option>
+                <option value="Evangelism">Evangelism Only</option>
+              </select>
+            </div>
+
+            <input
+              id="callerGlobalSearchInput"
+              type="text"
+              oninput="renderCallerViews()"
+              placeholder="Search any contact by Name, Phone, or Contact ID..."
+              class="w-full rounded-xl border border-slate-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 px-3.5 py-2.5 text-sm bg-slate-50 focus:bg-white outline-none"
+            />
+            <div id="callerGlobalSearchMeta" class="text-xs text-slate-600"></div>
+          </section>
+
+          <section class="bg-white/95 rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 id="callerContactsListTitle" class="text-base font-extrabold text-slate-900">
+                My Assigned Contacts
+              </h3>
+              <span id="callerContactsCountPill" class="px-2.5 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-800 border border-indigo-200">
+                0 contacts
+              </span>
+            </div>
+
+            <div id="callerContactsCardsContainer" class="space-y-2.5 max-h-[520px] overflow-y-auto pr-1"></div>
+          </section>
+
+          <section class="bg-white/95 rounded-2xl border border-indigo-200 p-5 shadow-sm space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h3 class="text-base font-extrabold text-slate-900">Quick Add Contact to Directory</h3>
+                <p class="text-xs text-slate-500">
+                  Generates a unique Contact ID automatically and checks for duplicate phone numbers.
+                </p>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 shrink-0">
+                Auto ID
+              </span>
+            </div>
+
+            <form onsubmit="callerAddNewContact(event)" class="space-y-3">
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Contact ID (Auto)</label>
+                  <input id="callerNewCid" type="text" readonly class="w-full rounded-xl border border-slate-200 bg-slate-100 px-3 py-2 text-xs sm:text-sm font-mono font-bold text-indigo-800" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Phone Number *</label>
+                  <input id="callerNewPhone" type="text" required oninput="checkCallerNewPhoneDuplicate()" placeholder="e.g. 08035550102" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm font-mono bg-white focus:border-indigo-500 outline-none" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Contact Type</label>
+                  <select id="callerNewCategory" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm font-semibold bg-white">
+                    <option value="First Timer">First Timer</option>
+                    <option value="Evangelism">Evangelism</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Full Name *</label>
+                  <input id="callerNewName" type="text" required placeholder="e.g. Esther Bassey" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm bg-white focus:border-indigo-500 outline-none" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Assign To</label>
+                  <select id="callerNewPool" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm font-semibold bg-white">
+                    <option value="SELF">Myself (My Assigned List)</option>
+                    <option value="Shared / Team Pool">Shared / Team Pool</option>
+                  </select>
+                </div>
+              </div>
+
+              <div id="callerDuplicatePhoneAlert" class="hidden rounded-xl border border-rose-300 bg-rose-50 p-3 text-xs text-rose-950 space-y-1.5"></div>
+
+              <button
+                id="callerAddContactSubmitBtn"
+                type="submit"
+                class="w-full py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-900 hover:bg-slate-800 text-white shadow-sm transition cursor-pointer"
+              >
+                Save New Contact &amp; Load Into Report Form
+              </button>
+            </form>
+          </section>
+        </div>
+
+        <!-- RIGHT COLUMN: DUAL REPORT UPLOAD PORTAL (EVANGELISM VS. FIRST TIMERS) -->
+        <div class="lg:col-span-5">
+          <section class="bg-white/95 rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+            <div>
+              <h2 class="text-base font-extrabold text-slate-900">2. Upload New Report</h2>
+              <p class="text-xs text-slate-500 mt-0.5">
+                Choose whether you are logging an <strong>Evangelism Contact</strong> or a <strong>First Timer Contact</strong>.
+              </p>
+            </div>
+
+            <!-- TWO OPTIONS TOGGLE -->
+            <div class="grid grid-cols-2 gap-2 p-1.5 rounded-2xl bg-slate-100 border border-slate-200">
+              <button
+                id="modeBtnEvangelism"
+                type="button"
+                onclick="switchCallerEntryType('Evangelism')"
+                class="py-2.5 px-3 rounded-xl text-xs font-extrabold transition cursor-pointer bg-white text-indigo-700 shadow-sm"
+              >
+                Evangelism Contacts
+              </button>
+              <button
+                id="modeBtnFirstTimer"
+                type="button"
+                onclick="switchCallerEntryType('First Timer')"
+                class="py-2.5 px-3 rounded-xl text-xs font-extrabold transition cursor-pointer text-slate-600 hover:text-slate-900"
+              >
+                First Timers Contacts
+              </button>
+            </div>
+
+            <!-- OPTION A: EVANGELISM CONTACTS FORM (Only Name & Phone compulsory) -->
+            <form id="evangelismReportForm" onsubmit="submitEvangelismReport(event)" class="space-y-3.5">
+              <div>
+                <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Full Name *</label>
+                <input
+                  id="evFormName"
+                  type="text"
+                  required
+                  placeholder="Enter prospect's full name"
+                  class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-xs sm:text-sm font-bold text-slate-900 focus:border-indigo-500 outline-none"
+                />
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Phone Number *</label>
+                <input
+                  id="evFormPhone"
+                  type="text"
+                  required
+                  oninput="checkEvangelismPhoneDuplicate()"
+                  placeholder="e.g. 08035550102"
+                  class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-xs sm:text-sm font-mono text-slate-800 focus:border-indigo-500 outline-none"
+                />
+              </div>
+
+              <div id="evDuplicatePhoneAlert" class="hidden rounded-xl border border-rose-300 bg-rose-50 p-3 text-xs text-rose-950 space-y-1"></div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Type of Evangelism</label>
+                  <select
+                    id="evFormType"
+                    class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-xs sm:text-sm font-semibold text-slate-800 focus:border-indigo-500 outline-none"
+                  >
+                    <option value="One-on-One / Personal">One-on-One / Personal</option>
+                    <option value="Street / Market Outreach">Street / Market Outreach</option>
+                    <option value="Campus Outreach">Campus Outreach</option>
+                    <option value="Bus / Transit Evangelism">Bus / Transit Evangelism</option>
+                    <option value="House-to-House Visitation">House-to-House Visitation</option>
+                    <option value="Hospital / Prison Visitation">Hospital / Prison Visitation</option>
+                    <option value="Crusade / Open-Air">Crusade / Open-Air</option>
+                    <option value="Digital / Social Media">Digital / Social Media</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Spiritual Decision / Salvation Status</label>
+                  <select
+                    id="evFormSalvation"
+                    class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-xs sm:text-sm font-semibold text-slate-800 focus:border-indigo-500 outline-none"
+                  >
+                    <option value="Accepted Christ (New Convert)">Accepted Christ (New Convert)</option>
+                    <option value="Rededicated Life">Rededicated Life</option>
+                    <option value="Already Born Again (Invited)">Already Born Again (Invited)</option>
+                    <option value="Open / Wants Follow-Up">Open / Wants Follow-Up</option>
+                    <option value="Uncertain">Uncertain</option>
+                    <option value="Not Ready Yet">Not Ready Yet</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Response / Notes</label>
+                <textarea
+                  id="evFormResponse"
+                  rows="3"
+                  placeholder="Record their response, location, prayer points, or invitation feedback..."
+                  class="w-full rounded-xl border border-slate-300 p-3 text-xs sm:text-sm bg-slate-50 focus:bg-white focus:border-indigo-500 outline-none"
+                ></textarea>
+              </div>
+
+              <button
+                id="evFormSubmitBtn"
+                type="submit"
+                class="w-full py-3 rounded-xl text-sm font-extrabold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition cursor-pointer"
+              >
+                Submit Evangelism Contact
+              </button>
+            </form>
+
+            <!-- OPTION B: FIRST TIMERS CONTACTS FORM (Only Name & Phone compulsory) -->
+            <form id="firstTimerReportForm" onsubmit="submitFirstTimerReport(event)" class="hidden space-y-3.5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Contact ID (Auto if blank)</label>
+                  <input id="cFormContactId" type="text" placeholder="Auto-generated if empty" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-mono font-bold text-indigo-800 focus:border-indigo-500 outline-none" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Phone Number *</label>
+                  <input id="cFormPhone" type="text" required placeholder="e.g. 08149019521" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-mono text-slate-800 focus:border-indigo-500 outline-none" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Contact Name *</label>
+                <input id="cFormContactName" type="text" required placeholder="Contact Full Name" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-bold text-slate-900 focus:border-indigo-500 outline-none" />
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Call Date</label>
+                  <input id="cFormCallDate" type="date" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm bg-white" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Call Outcome</label>
+                  <select id="cFormOutcome" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm font-medium bg-white">
+                    <option value="Promised to Attend">Promised to Attend</option>
+                    <option value="Confirmed Attendance">Confirmed Attendance</option>
+                    <option value="Follow-Up Needed">Follow-Up Needed</option>
+                    <option value="No Answer">No Answer</option>
+                    <option value="Wrong Number">Wrong Number</option>
+                    <option value="Not Interested">Not Interested</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Promised?</label>
+                  <select id="cFormPromised" class="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-xs font-semibold bg-white">
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
+                    <option value="Unsure">Unsure</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Attended?</label>
+                  <select id="cFormAttended" onchange="autoFillServiceDateIfYes()" class="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-xs font-semibold bg-white">
+                    <option value="Pending">Pending</option>
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Service Date</label>
+                  <input id="cFormServiceDate" type="date" class="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-xs bg-white" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Detailed Feedback &amp; Notes</label>
+                <textarea id="cFormNotes" rows="3" placeholder="Enter call feedback, prayer requests, or Sunday attendance details..." class="w-full rounded-xl border border-slate-300 p-3 text-xs sm:text-sm bg-slate-50 focus:bg-white focus:border-indigo-500 outline-none"></textarea>
+              </div>
+
+              <button
+                id="cFormSubmitBtn"
+                type="submit"
+                class="w-full py-3 rounded-xl text-sm font-extrabold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition cursor-pointer"
+              >
+                Submit First Timer Report
+              </button>
+            </form>
+
+            <div id="cFormReceipt" class="hidden rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-xs text-emerald-950"></div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- MODE B: SUPERVISOR & CREATOR WORKSPACE                              -->
+    <!-- =================================================================== -->
+    <main id="leadershipModeMain" class="app-layer hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+      <div id="leadershipNoticeBar" class="rounded-2xl border p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"></div>
+
+      <!-- CREATOR / ADMIN TOOLS (ASSIGN, SHARE CONTACTS BATCH, ADD / UPLOAD REPORT, BACKEND & CODES) -->
+      <section id="creatorAdminControls" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- 1. Assign / Reassign Contact -->
+        <div class="bg-white/95 rounded-2xl border border-indigo-200 p-5 shadow-sm space-y-3">
+          <h3 class="text-sm font-extrabold text-slate-900">Assign / Reassign Contact</h3>
+          <p class="text-xs text-slate-500">Route any contact to a caller or Shared Pool.</p>
+          <select id="adminAssignContactSelect" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold bg-white"></select>
+          <select id="adminAssignCallerSelect" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold bg-white">
+            <option value="Uno">Uno</option>
+            <option value="Joel">Joel</option>
+            <option value="Grace">Grace</option>
+            <option value="Ruth">Ruth</option>
+            <option value="Nancy">Nancy</option>
+            <option value="Shared / Team Pool">Shared / Team Pool</option>
+          </select>
+          <button type="button" onclick="adminAssignContact()" class="w-full py-2.5 rounded-xl text-xs font-extrabold bg-indigo-600 hover:bg-indigo-700 text-white cursor-pointer">
+            Update Assignment
+          </button>
+        </div>
+
+        <!-- 2. Share Contacts (Batch Copy Names & Phone Numbers) -->
+        <div class="bg-white/95 rounded-2xl border border-emerald-200 p-5 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-extrabold text-slate-900">Share Contacts</h3>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Batch Copy</span>
+          </div>
+          <p class="text-xs text-slate-500">Extract names &amp; phone numbers to share with callers.</p>
+          <select id="shareContactsCategory" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold bg-white">
+            <option value="Evangelism">Evangelism Contacts</option>
+            <option value="First Timer">First Timers Contacts</option>
+          </select>
+          <div class="grid grid-cols-2 gap-2">
+            <input
+              id="shareContactsCount"
+              type="number"
+              min="1"
+              max="5000"
+              value="10"
+              placeholder="Count (e.g. 10)"
+              class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold bg-white"
+            />
+            <select id="shareContactsPoolFilter" class="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-xs font-semibold bg-white">
+              <option value="ALL">All Pools</option>
+              <option value="Shared / Team Pool">Shared Pool</option>
+              <option value="Uno">Uno</option>
+              <option value="Joel">Joel</option>
+              <option value="Grace">Grace</option>
+              <option value="Ruth">Ruth</option>
+              <option value="Nancy">Nancy</option>
+            </select>
+          </div>
+          <button type="button" onclick="openShareContactsModal()" class="w-full py-2.5 rounded-xl text-xs font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer">
+            Generate &amp; Share Contacts
+          </button>
+        </div>
+
+        <!-- 3. Admin Add New Report / Contact -->
+        <form onsubmit="adminAddNewContact(event)" class="bg-white/95 rounded-2xl border border-indigo-200 p-5 shadow-sm space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-extrabold text-slate-900">Add Report / Contact</h3>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">Auto ID</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <input id="adminNewCid" type="text" readonly class="w-full rounded-xl border border-slate-200 bg-slate-100 px-2.5 py-2 text-xs font-mono font-bold text-indigo-800" />
+            <input id="adminNewPhone" type="text" required oninput="checkAdminNewPhoneDuplicate()" placeholder="Phone * (080...)" class="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-xs font-mono bg-white focus:border-indigo-500 outline-none" />
+          </div>
+          <input id="adminNewName" type="text" required placeholder="Full Name *" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs" />
+          <div class="grid grid-cols-2 gap-2">
+            <select id="adminNewCategory" onchange="toggleAdminEvangFields()" class="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-xs font-semibold bg-white">
+              <option value="First Timer">First Timer</option>
+              <option value="Evangelism">Evangelism</option>
+            </select>
+            <select id="adminNewPool" class="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-xs font-semibold bg-white">
+              <option value="Uno">Uno</option>
+              <option value="Joel">Joel</option>
+              <option value="Grace">Grace</option>
+              <option value="Ruth">Ruth</option>
+              <option value="Nancy">Nancy</option>
+              <option value="Shared / Team Pool">Shared Pool</option>
+            </select>
+          </div>
+          <div id="adminEvangExtraFields" class="hidden grid grid-cols-2 gap-2">
+            <select id="adminNewEvType" class="w-full rounded-xl border border-slate-300 px-2 py-1.5 text-[11px] font-semibold bg-white">
+              <option value="One-on-One / Personal">One-on-One</option>
+              <option value="Street / Market Outreach">Street / Market</option>
+              <option value="Campus Outreach">Campus Outreach</option>
+              <option value="House-to-House Visitation">House-to-House</option>
+              <option value="Crusade / Open-Air">Crusade</option>
+            </select>
+            <select id="adminNewSalvation" class="w-full rounded-xl border border-slate-300 px-2 py-1.5 text-[11px] font-semibold bg-white">
+              <option value="Accepted Christ (New Convert)">Accepted Christ</option>
+              <option value="Rededicated Life">Rededicated</option>
+              <option value="Open / Wants Follow-Up">Open / Follow-Up</option>
+              <option value="Uncertain">Uncertain</option>
+            </select>
+          </div>
+          <input id="adminNewNotes" type="text" placeholder="Optional report notes..." class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-xs" />
+          <div id="adminDuplicatePhoneAlert" class="hidden rounded-xl border border-rose-300 bg-rose-50 p-2.5 text-[11px] text-rose-950 space-y-1"></div>
+          <button id="adminAddContactSubmitBtn" type="submit" class="w-full py-2.5 rounded-xl text-xs font-extrabold bg-slate-900 hover:bg-slate-800 text-white cursor-pointer">
+            Save Report / Contact
+          </button>
+        </form>
+
+        <!-- 4. Backend Sync & Access Codes -->
+        <div class="bg-white/95 rounded-2xl border border-indigo-200 p-5 shadow-sm space-y-3">
+          <h3 class="text-sm font-extrabold text-slate-900">Backend &amp; Access Codes</h3>
+          <input id="adminBackendUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs" />
+          <button type="button" onclick="adminSaveBackendUrl()" class="w-full py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer">
+            Save Backend URL
+          </button>
+          <button type="button" onclick="toggleAccessCodesModal(true)" class="w-full py-2 rounded-xl text-xs font-bold bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 cursor-pointer">
+            View / Edit Access Codes
+          </button>
+        </div>
+      </section>
+
+      <!-- KPI SUMMARY CARDS -->
+      <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
+        <div class="bg-white/95 rounded-2xl border border-slate-200 p-4">
+          <p class="text-[11px] font-bold uppercase text-slate-500">Total Contacts</p>
+          <p id="lKpiContacts" class="text-2xl font-extrabold text-slate-900 mt-1">0</p>
+        </div>
+        <div class="bg-white/95 rounded-2xl border border-purple-200 p-4">
+          <p class="text-[11px] font-bold uppercase text-purple-700">Evangelism</p>
+          <p id="lKpiEvangelism" class="text-2xl font-extrabold text-purple-800 mt-1">0</p>
+        </div>
+        <div class="bg-white/95 rounded-2xl border border-sky-200 p-4">
+          <p class="text-[11px] font-bold uppercase text-sky-700">First Timers</p>
+          <p id="lKpiFirstTimers" class="text-2xl font-extrabold text-sky-800 mt-1">0</p>
+        </div>
+        <div class="bg-white/95 rounded-2xl border border-indigo-200 p-4">
+          <p class="text-[11px] font-bold uppercase text-indigo-600">Promised</p>
+          <p id="lKpiPromised" class="text-2xl font-extrabold text-indigo-700 mt-1">0</p>
+        </div>
+        <div class="bg-white/95 rounded-2xl border border-emerald-200 p-4">
+          <p class="text-[11px] font-bold uppercase text-emerald-700">Attended</p>
+          <p id="lKpiAttended" class="text-2xl font-extrabold text-emerald-700 mt-1">0</p>
+        </div>
+        <div class="bg-white/95 rounded-2xl border border-rose-200 p-4">
+          <p class="text-[11px] font-bold uppercase text-rose-700">Chronic No-Shows</p>
+          <p id="lKpiChronic" class="text-2xl font-extrabold text-rose-700 mt-1">0</p>
+        </div>
+      </section>
+
+      <!-- WEEKLY, MONTHLY & ANNUAL ACTIVITY AND RESPONSE SUMMARY CHARTS -->
+      <section class="bg-white/95 rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900">Activity &amp; Response Summary Charts</h3>
+            <p class="text-xs text-slate-500">Switch between Weekly, Monthly, and Annual outreach &amp; response trends.</p>
+          </div>
+          <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200 self-start sm:self-auto">
+            <button
+              id="chartPeriodBtnWeekly"
+              type="button"
+              onclick="setChartPeriod('weekly')"
+              class="px-3 py-1.5 rounded-lg text-xs font-extrabold transition cursor-pointer bg-slate-900 text-white"
+            >
+              Weekly
+            </button>
+            <button
+              id="chartPeriodBtnMonthly"
+              type="button"
+              onclick="setChartPeriod('monthly')"
+              class="px-3 py-1.5 rounded-lg text-xs font-extrabold transition cursor-pointer text-slate-600 hover:text-slate-900"
+            >
+              Monthly
+            </button>
+            <button
+              id="chartPeriodBtnAnnual"
+              type="button"
+              onclick="setChartPeriod('annual')"
+              class="px-3 py-1.5 rounded-lg text-xs font-extrabold transition cursor-pointer text-slate-600 hover:text-slate-900"
+            >
+              Annual
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-7 space-y-2">
+            <h4 id="periodActivityChartTitle" class="text-xs font-extrabold uppercase tracking-wider text-slate-600">
+              Weekly Outreach Activity (Evangelism vs. First Timers vs. Attendance)
+            </h4>
+            <div class="h-64 w-full">
+              <canvas id="periodActivityChart"></canvas>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 space-y-2">
+            <h4 id="periodResponseChartTitle" class="text-xs font-extrabold uppercase tracking-wider text-slate-600">
+              Weekly Response &amp; Outcome Distribution
+            </h4>
+            <div class="h-64 w-full">
+              <canvas id="periodResponseChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CALLER ACTIVITY SUMMARY -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-6 bg-white/95 rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+          <h3 class="text-base font-extrabold text-slate-900">Caller Activity Summary (All 5 Callers)</h3>
+          <div id="callerActivityCards" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        </div>
+
+        <div class="lg:col-span-6 bg-white/95 rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+          <h3 class="text-base font-extrabold text-slate-900">Calls vs. Promises vs. Attendance by Caller</h3>
+          <div class="h-64 w-full">
+            <canvas id="leadershipCallerChart"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- LIVE REAL-TIME DEVICE MONITOR (CLOUD FIRESTORE STREAM) -->
+      <section class="bg-white/95 rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900">Live Device Activity Monitor (Real-Time Stream)</h3>
+            <p class="text-xs text-slate-500">Tracks active caller &amp; leadership devices in real time without manual refreshes.</p>
+          </div>
+          <span id="liveDevicesStatusBadge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-slate-100 text-slate-700 self-start sm:self-auto">
+            Firestore Ready (Add Config)
+          </span>
+        </div>
+        <div id="liveDeviceMonitorGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+      </section>
+
+      <!-- MASTER DIRECTORY TABLE -->
+      <section class="bg-white/95 rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900">Master Directory &amp; Full History (Tap Any Row to View / Edit)</h3>
+            <p class="text-xs text-slate-500">Filter by category, caller, or search by Contact ID, Name, Phone, or Notes.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <select id="leadershipCategoryFilter" onchange="renderLeadershipViews()" class="rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold bg-white">
+              <option value="ALL">All Categories</option>
+              <option value="Evangelism">Evangelism Contacts</option>
+              <option value="First Timer">First Timers Contacts</option>
+            </select>
+            <select id="leadershipCallerFilter" onchange="renderLeadershipViews()" class="rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold bg-white">
+              <option value="ALL">All Callers</option>
+              <option value="Uno">Uno</option>
+              <option value="Joel">Joel</option>
+              <option value="Grace">Grace</option>
+              <option value="Ruth">Ruth</option>
+              <option value="Nancy">Nancy</option>
+              <option value="Shared / Team Pool">Shared / Team Pool</option>
+            </select>
+            <input id="leadershipSearchInput" type="text" oninput="renderLeadershipViews()" placeholder="Search ID, Name, Phone..." class="rounded-xl border border-slate-300 px-3 py-2 text-xs bg-white" />
+          </div>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-slate-200">
+          <table class="min-w-full divide-y divide-slate-200 text-xs sm:text-sm">
+            <thead class="bg-slate-50 text-slate-600 font-bold text-left">
+              <tr>
+                <th class="px-3.5 py-3">Contact ID</th>
+                <th class="px-3.5 py-3">Category</th>
+                <th class="px-3.5 py-3">Name &amp; Phone</th>
+                <th class="px-3.5 py-3">Assigned To</th>
+                <th class="px-3.5 py-3">Last Caller</th>
+                <th class="px-3.5 py-3 text-center">Calls</th>
+                <th class="px-3.5 py-3 text-center">Promised / Attended</th>
+                <th class="px-3.5 py-3">Status</th>
+                <th class="px-3.5 py-3">Latest Response / Notes</th>
+              </tr>
+            </thead>
+            <tbody id="leadershipTableBody" class="divide-y divide-slate-100 bg-white"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- CREATOR ACCESS CODES MODAL -->
+  <div id="accessCodesModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-lg w-full p-6 space-y-4 shadow-xl">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="text-base font-extrabold text-slate-900">Team Access Codes (Creator Only)</h3>
+        <button type="button" onclick="toggleAccessCodesModal(false)" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 cursor-pointer">Close</button>
+      </div>
+      <div id="accessCodesEditorList" class="space-y-2.5 max-h-80 overflow-y-auto"></div>
+      <button type="button" onclick="saveCustomAccessCodes()" class="w-full py-2.5 rounded-xl text-xs font-extrabold bg-indigo-600 text-white cursor-pointer">
+        Save Updated Access Codes
+      </button>
+    </div>
+  </div>
+
+  <!-- SHARE CONTACTS MODAL (ADMIN BATCH COPY NAMES & PHONE NUMBERS) -->
+  <div id="shareContactsModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-xl w-full p-6 space-y-4 shadow-xl">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div>
+          <h3 id="shareContactsModalTitle" class="text-base font-extrabold text-slate-900">Share Contacts List</h3>
+          <p id="shareContactsModalSub" class="text-xs text-slate-500 mt-0.5"></p>
+        </div>
+        <button type="button" onclick="closeShareContactsModal()" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 cursor-pointer">Close</button>
+      </div>
+
+      <textarea
+        id="shareContactsOutputText"
+        rows="10"
+        readonly
+        class="w-full rounded-xl border border-slate-300 bg-slate-50 p-3.5 text-xs sm:text-sm font-mono text-slate-900 focus:outline-none"
+      ></textarea>
+
+      <div class="flex items-center justify-between gap-2">
+        <span id="shareContactsCopyStatus" class="text-xs font-bold text-emerald-700"></span>
+        <button
+          type="button"
+          onclick="copySharedContactsToClipboard()"
+          class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm cursor-pointer"
+        >
+          Copy to Clipboard
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT DETAILS MODAL (WITH FULL ADMIN EDIT & PERMANENT DELETE) -->
+  <div id="contactDetailModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-xl w-full p-5 sm:p-6 space-y-4 shadow-xl max-h-[90vh] flex flex-col">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div>
+          <h3 id="detailModalTitle" class="text-base font-extrabold text-slate-900">Contact Follow-Up Details</h3>
+          <p id="detailModalSub" class="text-xs text-slate-500 mt-0.5"></p>
+        </div>
+        <button type="button" onclick="closeContactDetailModal()" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 cursor-pointer">Close</button>
+      </div>
+
+      <!-- Admin Contact Profile Editor (Name, Phone, Category, Evangelism Type, Salvation Status, Assigned Caller & Delete Contact) -->
+      <div id="adminContactMetaEditor" class="hidden rounded-xl border border-indigo-200 bg-indigo-50/60 p-3.5 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-900">Admin: Edit Contact Profile</div>
+          <button
+            id="deleteFullContactBtn"
+            type="button"
+            class="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-extrabold cursor-pointer"
+          >
+            Delete Contact Permanently
+          </button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <input id="editMetaName" type="text" placeholder="Contact Name" class="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-bold" />
+          <input id="editMetaPhone" type="text" placeholder="Phone Number" class="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-mono" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <select id="editMetaEvType" class="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold">
+            <option value="">Type of Evangelism (Optional)</option>
+            <option value="One-on-One / Personal">One-on-One / Personal</option>
+            <option value="Street / Market Outreach">Street / Market Outreach</option>
+            <option value="Campus Outreach">Campus Outreach</option>
+            <option value="Bus / Transit Evangelism">Bus / Transit Evangelism</option>
+            <option value="House-to-House Visitation">House-to-House Visitation</option>
+            <option value="Hospital / Prison Visitation">Hospital / Prison Visitation</option>
+            <option value="Crusade / Open-Air">Crusade / Open-Air</option>
+            <option value="Digital / Social Media">Digital / Social Media</option>
+          </select>
+          <select id="editMetaSalvation" class="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold">
+            <option value="">Spiritual Decision / Salvation Status</option>
+            <option value="Accepted Christ (New Convert)">Accepted Christ (New Convert)</option>
+            <option value="Rededicated Life">Rededicated Life</option>
+            <option value="Already Born Again (Invited)">Already Born Again (Invited)</option>
+            <option value="Open / Wants Follow-Up">Open / Wants Follow-Up</option>
+            <option value="Uncertain">Uncertain</option>
+            <option value="Not Ready Yet">Not Ready Yet</option>
+          </select>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <select id="editMetaCategory" class="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold">
+            <option value="First Timer">First Timer</option>
+            <option value="Evangelism">Evangelism</option>
+          </select>
+          <select id="editMetaAssigned" class="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold">
+            <option value="Uno">Uno</option>
+            <option value="Joel">Joel</option>
+            <option value="Grace">Grace</option>
+            <option value="Ruth">Ruth</option>
+            <option value="Nancy">Nancy</option>
+            <option value="Shared / Team Pool">Shared / Team Pool</option>
+          </select>
+          <button
+            id="saveContactMetaBtn"
+            type="button"
+            class="rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold py-1.5 px-3 cursor-pointer"
+          >
+            Save Profile
+          </button>
+        </div>
+      </div>
+
+      <div id="detailModalBody" class="overflow-y-auto space-y-2.5 text-xs"></div>
+
+      <div class="pt-2 border-t border-slate-100 flex items-center justify-end gap-2">
+        <button
+          id="detailModalLogBtn"
+          type="button"
+          class="px-4 py-2 rounded-xl text-xs font-extrabold bg-indigo-600 hover:bg-indigo-700 text-white cursor-pointer"
+        >
+          Update Attendance / Log Follow-Up
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN EDIT ENTRY MODAL -->
+  <div id="adminEditEntryModal" class="hidden fixed inset-0 z-50 bg-slate-900/70 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-lg w-full p-5 sm:p-6 space-y-4 shadow-xl">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div>
+          <h3 class="text-base font-extrabold text-slate-900">Edit Entry (Admin)</h3>
+          <p id="editEntryModalSub" class="text-xs text-slate-500 mt-0.5"></p>
+        </div>
+        <button type="button" onclick="closeAdminEditEntryModal()" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 cursor-pointer">Close</button>
+      </div>
+
+      <form onsubmit="saveAdminEditedEntry(event)" class="space-y-3 text-xs">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Caller</label>
+            <select id="editEntryCaller" class="w-full rounded-xl border border-slate-300 px-3 py-2 font-semibold bg-white">
+              <option value="Uno">Uno</option>
+              <option value="Joel">Joel</option>
+              <option value="Grace">Grace</option>
+              <option value="Ruth">Ruth</option>
+              <option value="Nancy">Nancy</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Date</label>
+            <input id="editEntryDate" type="date" required class="w-full rounded-xl border border-slate-300 px-3 py-2 bg-white" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Entry Category</label>
+            <select id="editEntryCategory" class="w-full rounded-xl border border-slate-300 px-3 py-2 font-semibold bg-white">
+              <option value="First Timer">First Timer</option>
+              <option value="Evangelism">Evangelism</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Outcome / Status</label>
+            <select id="editEntryOutcome" class="w-full rounded-xl border border-slate-300 px-3 py-2 font-semibold bg-white">
+              <option value="Promised to Attend">Promised to Attend</option>
+              <option value="Confirmed Attendance">Confirmed Attendance</option>
+              <option value="Follow-Up Needed">Follow-Up Needed</option>
+              <option value="No Answer">No Answer</option>
+              <option value="Wrong Number">Wrong Number</option>
+              <option value="Not Interested">Not Interested</option>
+              <option value="Evangelism Outreach">Evangelism Outreach</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Promised?</label>
+            <select id="editEntryPromised" class="w-full rounded-xl border border-slate-300 px-2.5 py-2 font-semibold bg-white">
+              <option value="Yes">Yes</option>
+              <option value="No">No</option>
+              <option value="Unsure">Unsure</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Attended?</label>
+            <select id="editEntryAttended" class="w-full rounded-xl border border-slate-300 px-2.5 py-2 font-semibold bg-white">
+              <option value="Pending">Pending</option>
+              <option value="Yes">Yes</option>
+              <option value="No">No</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Service Date</label>
+            <input id="editEntryServiceDate" type="date" class="w-full rounded-xl border border-slate-300 px-2.5 py-2 bg-white" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Type of Evangelism (if Evangelism)</label>
+          <input id="editEntryEvType" type="text" placeholder="e.g. Street Outreach, Campus..." class="w-full rounded-xl border border-slate-300 px-3 py-2 bg-white" />
+        </div>
+
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Response / Detailed Notes</label>
+          <textarea id="editEntryNotes" rows="3" class="w-full rounded-xl border border-slate-300 p-3 bg-slate-50 focus:bg-white"></textarea>
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-xl text-xs sm:text-sm font-extrabold bg-indigo-600 hover:bg-indigo-700 text-white cursor-pointer">
+          Save Entry Changes
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_ACCESS_CODES = [
+      { id: 'caller_uno', role: 'caller', callerName: 'Uno', label: 'Caller — Uno', code: 'DOXA-UNO-101' },
+      { id: 'caller_joel', role: 'caller', callerName: 'Joel', label: 'Caller — Joel', code: 'DOXA-JOEL-202' },
+      { id: 'caller_grace', role: 'caller', callerName: 'Grace', label: 'Caller — Grace', code: 'DOXA-GRACE-303' },
+      { id: 'caller_ruth', role: 'caller', callerName: 'Ruth', label: 'Caller — Ruth', code: 'DOXA-RUTH-404' },
+      { id: 'caller_nancy', role: 'caller', callerName: 'Nancy', label: 'Caller — Nancy', code: 'DOXA-NANCY-505' },
+      { id: 'supervisor_view', role: 'supervisor', callerName: '', label: 'Supervisor (View-Only)', code: 'DOXA-SUP-707' },
+      { id: 'creator_admin', role: 'creator', callerName: '', label: 'Creator / Full Admin', code: 'DOXA-ADMIN-999' },
+    ];
+
+    const STORAGE_CODES_KEY = 'doxaMissionsPwa_accessCodes_v1';
+    const STORAGE_SESSION_KEY = 'doxaMissionsPwa_activeSession_v1';
+    const STORAGE_BACKEND_KEY = 'doxaMissionsPwa_backendUrl_v1';
+    const STORAGE_DATA_KEY = 'doxaMissionsPwa_directory_v1';
+    const STORAGE_DELETED_KEY = 'doxaMissionsPwa_deletedIds_v1';
+    const STORAGE_QUEUE_KEY = 'doxaMissionsPwa_pendingQueue_v1';
+    const STORAGE_DEVICE_TAG_KEY = 'doxaMissionsPwa_deviceTag_v1';
+    const STORAGE_NOTIFIED_KEY = 'doxaMissionsPwa_notifiedReminders_v1';
+    const DEFAULT_BACKEND_URL = 'https://script.google.com/macros/s/AKfycbzxgoX6Bv0smtN6Yzn35j8W470NV4rZY6CTal09C3dSFYVU8IaJ9i799R43TIX8ooUH/exec';
+
+    // =========================================================================
+    // CLOUD FIRESTORE CONFIG (Live DOXA Missions Follow-Up Project)
+    // =========================================================================
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyDbhQK-EU1eBBLWwg0ZZZkNYeaozLO6P7Q",
+      authDomain: "doxa-missions-followup.firebaseapp.com",
+      projectId: "doxa-missions-followup",
+      storageBucket: "doxa-missions-followup.firebasestorage.app",
+      messagingSenderId: "744536655299",
+      appId: "1:744536655299:web:925e90f94102d83dfb6976"
+    };
+
+    let accessCodes = [...DEFAULT_ACCESS_CODES];
+    let currentSession = null;
+    let backendUrl = DEFAULT_BACKEND_URL;
+    let activeEntryType = 'Evangelism';
+    let activeChartPeriod = 'weekly';
+    let leadershipCallerChart = null;
+    let periodActivityChart = null;
+    let periodResponseChart = null;
+    let isSyncInFlight = false;
+    let autoSyncTimer = null;
+    let editingEntryContext = null;
+    let deletedContactIds = new Set();
+    let pendingWriteQueue = [];
+    let deviceTag = '';
+    let liveDeviceStates = new Map();
+    let firestoreUnsubscribeDevices = null;
+    let firestoreUnsubscribeContacts = null;
+    let firestoreDbInstance = null;
+    let firestoreSdkHelpers = null;
+
+    let directoryContacts = [
+      {
+        contactId: 'CID-001',
+        contactName: 'Favour Adeyemi',
+        phone: '08031234567',
+        category: 'First Timer',
+        assignedCaller: 'Uno',
+        lastUpdatedAt: '2026-08-22',
+        autoReassignedDate: '',
+        history: [
+          { date: '2026-08-17', caller: 'Uno', category: 'First Timer', outcome: 'Promised to Attend', promised: 'Yes', attended: 'Pending', serviceDate: '2026-08-23', notes: 'Welcomed first timer; promised to attend Sunday service.' },
+          { date: '2026-08-22', caller: 'Grace', category: 'First Timer', outcome: 'Confirmed Attendance', promised: 'Yes', attended: 'Yes', serviceDate: '2026-08-16', notes: 'Shared follow-up; confirmed service attendance.' },
+        ],
+      },
+      {
+        contactId: 'CID-002',
+        contactName: 'Somto Michael',
+        phone: '07042242269',
+        category: 'First Timer',
+        assignedCaller: 'Grace',
+        lastUpdatedAt: '2026-11-26',
+        autoReassignedDate: '',
+        history: [
+          { date: '2026-07-04', caller: 'Joel', category: 'First Timer', outcome: 'Promised to Attend', promised: 'Yes', attended: 'No', serviceDate: '', notes: 'Promised to attend Sunday service.' },
+          { date: '2026-11-26', caller: 'Grace', category: 'First Timer', outcome: 'Promised to Attend', promised: 'Yes', attended: 'Pending', serviceDate: '', notes: 'Followed up for Sunday service.' },
+        ],
+      },
+      {
+        contactId: 'CID-003',
+        contactName: 'Chinedu Okafor',
+        phone: '08035550102',
+        category: 'First Timer',
+        assignedCaller: 'Shared / Team Pool',
+        lastUpdatedAt: '2026-09-25',
+        autoReassignedDate: '',
+        history: [
+          { date: '2026-08-10', caller: 'Joel', category: 'First Timer', outcome: 'Promised to Attend', promised: 'Yes', attended: 'No', serviceDate: '', notes: 'Promised to join service.' },
+          { date: '2026-09-25', caller: 'Ruth', category: 'First Timer', outcome: 'Follow-Up Needed', promised: 'Yes', attended: 'Pending', serviceDate: '', notes: 'Requested call back later.' },
+        ],
+      },
+      {
+        contactId: 'CID-004',
+        contactName: 'Esum Enare',
+        phone: '09168680022',
+        category: 'Evangelism',
+        evangelismType: 'Street / Market Outreach',
+        salvationStatus: 'Open / Wants Follow-Up',
+        assignedCaller: 'Grace',
+        lastUpdatedAt: '2026-12-01',
+        autoReassignedDate: '',
+        history: [
+          { date: '2026-12-01', caller: 'Grace', category: 'Evangelism', outcome: 'Evangelism Outreach', evangelismType: 'Street / Market Outreach', promised: 'Yes', attended: 'Pending', serviceDate: '', notes: 'Very receptive to the gospel, prayed together and agreed to visit Sunday.' },
+        ],
+      },
+      {
+        contactId: 'CID-005',
+        contactName: 'Ibrahim Musa',
+        phone: '09035550106',
+        category: 'Evangelism',
+        evangelismType: 'Campus Outreach',
+        salvationStatus: 'Accepted Christ (New Convert)',
+        assignedCaller: 'Nancy',
+        lastUpdatedAt: '2026-12-04',
+        autoReassignedDate: '',
+        history: [
+          { date: '2026-12-04', caller: 'Nancy', category: 'Evangelism', outcome: 'Evangelism Outreach', evangelismType: 'Campus Outreach', promised: 'Yes', attended: 'Yes', serviceDate: '2026-12-06', notes: 'Gave life to Christ and attended Sunday service.' },
+        ],
+      },
+    ];
+
+    function displayPhoneNumber(rawPhone) {
+      let s = String(rawPhone ?? '').trim();
+      if (!s) return '';
+      s = s.replace(/^'+/, '');
+      const digitsOnly = s.replace(/\D/g, '');
+      if (digitsOnly.length === 10 && !s.startsWith('0') && !s.startsWith('+')) {
+        return '0' + digitsOnly;
+      }
+      return s;
+    }
+
+    function normalizePhoneDigits(rawPhone) {
+      const shown = displayPhoneNumber(rawPhone);
+      const digits = shown.replace(/\D/g, '');
+      if (!digits) return '';
+      if (digits.startsWith('234') && digits.length === 13) {
+        return '0' + digits.slice(3);
+      }
+      return digits;
+    }
+
+    let deferredInstallPrompt = null;
+    window.addEventListener('beforeinstallprompt', e => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      const loginBtn = document.getElementById('installAppBtnLogin');
+      const headerBtn = document.getElementById('installAppBtnHeader');
+      if (loginBtn) loginBtn.classList.remove('hidden');
+      if (headerBtn) headerBtn.classList.remove('hidden');
+    });
+
+    async function triggerPwaInstall() {
+      if (!deferredInstallPrompt) {
+        showAppToast('In Google Chrome on Android or PC, open the browser menu (⋮) and tap "Add to Home screen" or "Install app".');
+        return;
+      }
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      document.getElementById('installAppBtnLogin').classList.add('hidden');
+      document.getElementById('installAppBtnHeader').classList.add('hidden');
+    }
+
+    function handleAccessCodeLogin(e) {
+      e.preventDefault();
+      const raw = (document.getElementById('accessCodeInput').value || '').trim().toUpperCase();
+      const errBox = document.getElementById('loginErrorBox');
+
+      const matched = accessCodes.find(item => item.code.trim().toUpperCase() === raw);
+      if (!matched) {
+        errBox.textContent = 'Invalid access code. Please check your personal code and try again.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      errBox.classList.add('hidden');
+      currentSession = matched;
+      try {
+        sessionStorage.setItem(STORAGE_SESSION_KEY, JSON.stringify(matched));
+      } catch (err) {}
+      activateWorkspaceForSession();
+    }
+
+    function logoutSession() {
+      currentSession = null;
+      if (autoSyncTimer) {
+        clearInterval(autoSyncTimer);
+        autoSyncTimer = null;
+      }
+      try {
+        sessionStorage.removeItem(STORAGE_SESSION_KEY);
+      } catch (err) {}
+      document.getElementById('accessCodeInput').value = '';
+      document.getElementById('authenticatedWorkspace').classList.add('hidden');
+      document.getElementById('loginGateScreen').classList.remove('hidden');
+    }
+
+    function activateWorkspaceForSession() {
+      if (!currentSession) return;
+      document.getElementById('loginGateScreen').classList.add('hidden');
+      document.getElementById('authenticatedWorkspace').classList.remove('hidden');
+
+      runTwoMonthAutoReassignmentSweep();
+
+      const badge = document.getElementById('roleHeaderBadge');
+      const sub = document.getElementById('roleHeaderSubtitle');
+      const callerMain = document.getElementById('callerModeMain');
+      const leadershipMain = document.getElementById('leadershipModeMain');
+
+      if (currentSession.role === 'caller') {
+        badge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-indigo-100 text-indigo-800 border border-indigo-200';
+        badge.textContent = `Caller: ${currentSession.callerName}`;
+        sub.textContent = `Evangelism & First Timers Portal for ${currentSession.callerName}`;
+
+        callerMain.classList.remove('hidden');
+        leadershipMain.classList.add('hidden');
+        document.getElementById('cFormCallDate').value = getTodayIsoLocal();
+        switchCallerEntryType(activeEntryType);
+        renderCallerViews();
+      } else {
+        callerMain.classList.add('hidden');
+        leadershipMain.classList.remove('hidden');
+
+        const isCreator = currentSession.role === 'creator';
+        badge.className = isCreator
+          ? 'px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-100 text-amber-900 border border-amber-300'
+          : 'px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-slate-900 text-white';
+        badge.textContent = isCreator ? 'Creator / Full Admin' : 'Supervisor (View-Only)';
+        sub.textContent = isCreator
+          ? 'Full Admin: add/edit all entries, share contacts, assign contacts & analytics'
+          : 'View-only oversight across all 5 callers (modifications locked)';
+
+        const noticeBar = document.getElementById('leadershipNoticeBar');
+        const adminControls = document.getElementById('creatorAdminControls');
+
+        if (isCreator) {
+          noticeBar.className = 'rounded-2xl border border-amber-200 bg-amber-50/80 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-amber-950';
+          noticeBar.innerHTML = '<span><strong>Creator Full Access Active:</strong> Tap any contact row to edit entries or delete permanently, add reports, use <strong>Share Contacts</strong>, or manage assignments.</span>';
+          adminControls.classList.remove('hidden');
+          document.getElementById('adminBackendUrlInput').value = backendUrl || '';
+        } else {
+          noticeBar.className = 'rounded-2xl border border-slate-200 bg-slate-100 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-800';
+          noticeBar.innerHTML = '<span><strong>Supervisor View-Only Mode:</strong> Full visibility into weekly, monthly &amp; annual activity, Evangelism &amp; First Timer contacts, and caller performance.</span>';
+          adminControls.classList.add('hidden');
+        }
+
+        renderLeadershipViews();
+      }
+
+      evaluateNextDayFollowUpReminders(true);
+      initFirestoreRealtimeListeners();
+      recordLocalDeviceHeartbeat('Opened Workspace', '');
+      startConcurrentBackgroundSync();
+      checkUrlDeepLinkContact();
+    }
+
+    function toggleAdminEvangFields() {
+      const cat = document.getElementById('adminNewCategory').value;
+      const box = document.getElementById('adminEvangExtraFields');
+      if (!box) return;
+      if (cat === 'Evangelism') box.classList.remove('hidden');
+      else box.classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 2-MONTH INACTIVE FIRST-TIMER AUTO-REASSIGNMENT TO LAST CALLER
+    // =========================================================================
+    function isContactMarkedWrongNumber(contact) {
+      const hist = deduplicateHistoryEntries(contact.history);
+      return hist.some(h => {
+        const out = String(h.outcome || h.callOutcome || '').toLowerCase();
+        const notes = String(h.notes || '').toLowerCase();
+        return out.includes('wrong number') || notes.includes('wrong number');
+      });
+    }
+
+    function getDaysSinceDate(isoDateStr) {
+      const clean = extractIsoDateOnly(isoDateStr);
+      if (!clean) return 0;
+      const parts = clean.split('-').map(Number);
+      const d = new Date(parts[0], parts[1] - 1, parts[2]);
+      if (isNaN(d.getTime())) return 0;
+      const now = new Date();
+      const todayMid = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      return Math.floor((todayMid - d) / (1000 * 60 * 60 * 24));
+    }
+
+    function runTwoMonthAutoReassignmentSweep() {
+      const todayIso = getTodayIsoLocal();
+      let reassignedAny = false;
+
+      directoryContacts.forEach(c => {
+        if (deletedContactIds.has(String(c.contactId || '').toUpperCase())) return;
+        const category = String(c.category || 'First Timer').trim();
+        if (category.toLowerCase() !== 'first timer') return;
+        if (isContactMarkedWrongNumber(c)) return;
+
+        const hist = deduplicateHistoryEntries(c.history);
+        if (!hist.length) return;
+        const latest = hist[hist.length - 1];
+        const lastCaller = String(latest.caller || latest.callerName || '').trim();
+        if (!lastCaller || lastCaller.toLowerCase() === 'shared / team pool' || lastCaller.toLowerCase() === 'unassigned') return;
+
+        const lastEditDate =
+          extractIsoDateOnly(c.lastUpdatedAt) ||
+          extractIsoDateOnly(latest.date || latest.callDateTime || latest.timestamp);
+
+        if (!lastEditDate) return;
+        const daysElapsed = getDaysSinceDate(lastEditDate);
+
+        if (daysElapsed >= 60 && c.autoReassignedDate !== todayIso) {
+          c.assignedCaller = lastCaller;
+          c.autoReassignedDate = todayIso;
+          c.autoReassignedReason = `Auto-reassigned to ${lastCaller} after ${daysElapsed} days without data edits`;
+          reassignedAny = true;
+          enqueueContactSync(c);
+        }
+      });
+
+      if (reassignedAny) {
+        persistDirectoryLocal();
+        flushPendingSyncQueue();
+      }
+    }
+
+    // =========================================================================
+    // SWITCH ENTRY TYPE ON CALLER PORTAL (EVANGELISM VS. FIRST TIMERS)
+    // =========================================================================
+    function switchCallerEntryType(type) {
+      activeEntryType = type === 'First Timer' ? 'First Timer' : 'Evangelism';
+      const btnEv = document.getElementById('modeBtnEvangelism');
+      const btnFt = document.getElementById('modeBtnFirstTimer');
+      const formEv = document.getElementById('evangelismReportForm');
+      const formFt = document.getElementById('firstTimerReportForm');
+
+      if (activeEntryType === 'Evangelism') {
+        btnEv.className = 'py-2.5 px-3 rounded-xl text-xs font-extrabold transition cursor-pointer bg-white text-indigo-700 shadow-sm';
+        btnFt.className = 'py-2.5 px-3 rounded-xl text-xs font-extrabold transition cursor-pointer text-slate-600 hover:text-slate-900';
+        formEv.classList.remove('hidden');
+        formFt.classList.add('hidden');
+      } else {
+        btnFt.className = 'py-2.5 px-3 rounded-xl text-xs font-extrabold transition cursor-pointer bg-white text-indigo-700 shadow-sm';
+        btnEv.className = 'py-2.5 px-3 rounded-xl text-xs font-extrabold transition cursor-pointer text-slate-600 hover:text-slate-900';
+        formFt.classList.remove('hidden');
+        formEv.classList.add('hidden');
+      }
+    }
+
+    function checkEvangelismPhoneDuplicate() {
+      const inputEl = document.getElementById('evFormPhone');
+      const nameEl = document.getElementById('evFormName');
+      const alertEl = document.getElementById('evDuplicatePhoneAlert');
+      if (!inputEl || !alertEl) return;
+
+      const digits = normalizePhoneDigits(inputEl.value);
+      if (digits.length < 7) {
+        alertEl.classList.add('hidden');
+        alertEl.innerHTML = '';
+        return;
+      }
+
+      const match = directoryContacts.find(
+        c => !deletedContactIds.has(String(c.contactId || '').toUpperCase()) && normalizePhoneDigits(c.phone) === digits
+      );
+      if (match) {
+        const enteredName = (nameEl.value || '').trim();
+        const isSameName = enteredName && match.contactName.trim().toLowerCase() === enteredName.toLowerCase();
+        if (!isSameName) {
+          const shownPhone = displayPhoneNumber(match.phone);
+          alertEl.classList.remove('hidden');
+          alertEl.innerHTML = `<div class="font-extrabold text-rose-800">Phone Number Already Registered!</div><div><b>${esc(shownPhone)}</b> belongs to <b>${esc(match.contactName)}</b> (${esc(match.contactId)}). Please crosscheck the phone number or tap <button type="button" onclick="selectContactForCallerForm('${esc(match.contactId)}')" class="underline font-bold text-indigo-700 cursor-pointer">Load ${esc(match.contactName)}</button> to log an update.</div>`;
+          return;
+        }
+      }
+      alertEl.classList.add('hidden');
+      alertEl.innerHTML = '';
+    }
+
+    async function submitEvangelismReport(e) {
+      e.preventDefault();
+      if (!currentSession || currentSession.role !== 'caller') return;
+
+      const submitBtn = document.getElementById('evFormSubmitBtn');
+      const name = document.getElementById('evFormName').value.trim();
+      const phone = displayPhoneNumber(document.getElementById('evFormPhone').value.trim());
+      const evType = document.getElementById('evFormType').value.trim() || 'One-on-One / Personal';
+      const salvationStatus = document.getElementById('evFormSalvation').value || 'Uncertain';
+      const responseText = document.getElementById('evFormResponse').value.trim() || 'Evangelism outreach recorded.';
+      const callDate = getTodayIsoLocal();
+      const callStamp = `${callDate} ${getCurrentTimeLocal24()}`;
+
+      if (!name || !phone) return;
+
+      const incomingDigits = normalizePhoneDigits(phone);
+      const existingByPhone = directoryContacts.find(
+        c => !deletedContactIds.has(String(c.contactId || '').toUpperCase()) && incomingDigits.length >= 7 && normalizePhoneDigits(c.phone) === incomingDigits
+      );
+
+      let contact = null;
+      if (existingByPhone) {
+        const samePerson = existingByPhone.contactName.trim().toLowerCase() === name.toLowerCase();
+        if (!samePerson) {
+          showAppToast(
+            `Duplicate Phone Number! ${phone} already exists under "${existingByPhone.contactName}" (${existingByPhone.contactId}). Please crosscheck the phone number.`
+          );
+          return;
+        }
+        contact = existingByPhone;
+        contact.evangelismType = evType;
+        contact.salvationStatus = salvationStatus;
+        contact.lastUpdatedAt = callStamp;
+        if (!Array.isArray(contact.history)) contact.history = [];
+      } else {
+        const cid = generateUniqueContactId();
+        contact = {
+          contactId: cid,
+          contactName: name,
+          phone,
+          category: 'Evangelism',
+          evangelismType: evType,
+          salvationStatus,
+          assignedCaller: currentSession.callerName,
+          lastUpdatedAt: callStamp,
+          autoReassignedDate: '',
+          history: [],
+        };
+        directoryContacts.push(contact);
+      }
+
+      const reportId = `R-${currentSession.callerName.slice(0, 3).toUpperCase()}-${Date.now().toString(36).toUpperCase()}`;
+      const lowerResp = responseText.toLowerCase();
+      const promised = lowerResp.includes('promised') || lowerResp.includes('will come') || lowerResp.includes('coming') || lowerResp.includes('attend') ? 'Yes' : 'Unsure';
+
+      contact.history.push({
+        reportId,
+        date: callDate,
+        timestamp: callStamp,
+        caller: currentSession.callerName,
+        category: 'Evangelism',
+        evangelismType: evType,
+        salvationStatus,
+        outcome: 'Evangelism Outreach',
+        promised,
+        attended: 'Pending',
+        serviceDate: '',
+        notes: responseText,
+      });
+
+      persistDirectoryLocal();
+      enqueueContactSync(contact);
+      recordLocalDeviceHeartbeat(`Logged Evangelism: ${contact.contactName}`, contact.contactId);
+
+      document.getElementById('evFormName').value = '';
+      document.getElementById('evFormPhone').value = '';
+      document.getElementById('evFormResponse').value = '';
+      document.getElementById('evDuplicatePhoneAlert').classList.add('hidden');
+
+      const receipt = document.getElementById('cFormReceipt');
+      receipt.classList.remove('hidden');
+      receipt.innerHTML = `<strong>Evangelism Contact Logged (${esc(reportId)}):</strong> ${esc(contact.contactName)} (${esc(contact.contactId)}) &bull; Phone: ${esc(phone)} &bull; Type: ${esc(evType)} &bull; Status: ${esc(salvationStatus)}`;
+
+      renderCallerViews();
+      evaluateNextDayFollowUpReminders(false);
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Syncing to Admin Dashboard...';
+      try {
+        await flushPendingSyncQueue();
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Submit Evangelism Contact';
+      }
+
+      showAppToast(`Evangelism contact saved and synced for ${contact.contactName} (${contact.contactId}).`);
+    }
+
+    async function submitFirstTimerReport(e) {
+      e.preventDefault();
+      if (!currentSession || currentSession.role !== 'caller') return;
+
+      const submitBtn = document.getElementById('cFormSubmitBtn');
+      const rawCid = document.getElementById('cFormContactId').value.trim().toUpperCase();
+      const cname = document.getElementById('cFormContactName').value.trim();
+      const phone = displayPhoneNumber(document.getElementById('cFormPhone').value.trim());
+      const callDate = document.getElementById('cFormCallDate').value || getTodayIsoLocal();
+      const callStamp = `${callDate} ${getCurrentTimeLocal24()}`;
+      const outcome = document.getElementById('cFormOutcome').value;
+      const promised = document.getElementById('cFormPromised').value;
+      const attended = document.getElementById('cFormAttended').value;
+      let serviceDate = document.getElementById('cFormServiceDate').value || '';
+      if (attended === 'Yes' && !serviceDate) serviceDate = callDate;
+      const notes = document.getElementById('cFormNotes').value.trim() || `${outcome} logged by ${currentSession.callerName}.`;
+
+      if (!cname || !phone) return;
+
+      const incomingDigits = normalizePhoneDigits(phone);
+      let contact = rawCid
+        ? directoryContacts.find(c => !deletedContactIds.has(String(c.contactId || '').toUpperCase()) && c.contactId.toUpperCase() === rawCid)
+        : null;
+
+      if (!contact && incomingDigits.length >= 7) {
+        const existingByPhone = directoryContacts.find(
+          c => !deletedContactIds.has(String(c.contactId || '').toUpperCase()) && normalizePhoneDigits(c.phone) === incomingDigits
+        );
+        if (existingByPhone) {
+          if (existingByPhone.contactName.trim().toLowerCase() !== cname.toLowerCase()) {
+            showAppToast(
+              `Duplicate Phone Number! ${phone} already belongs to "${existingByPhone.contactName}" (${existingByPhone.contactId}). Please crosscheck the phone number.`
+            );
+            return;
+          }
+          contact = existingByPhone;
+        }
+      }
+
+      if (!contact) {
+        const cid = rawCid || generateUniqueContactId();
+        contact = {
+          contactId: cid,
+          contactName: cname,
+          phone,
+          category: 'First Timer',
+          assignedCaller: currentSession.callerName,
+          lastUpdatedAt: callStamp,
+          autoReassignedDate: '',
+          history: [],
+        };
+        directoryContacts.push(contact);
+      } else {
+        if (!Array.isArray(contact.history)) contact.history = [];
+        if (phone && !contact.phone) contact.phone = phone;
+        contact.lastUpdatedAt = callStamp;
+        contact.autoReassignedDate = '';
+      }
+
+      const reportId = `R-${currentSession.callerName.slice(0, 3).toUpperCase()}-${Date.now().toString(36).toUpperCase()}`;
+      contact.history.push({
+        reportId,
+        date: callDate,
+        timestamp: callStamp,
+        caller: currentSession.callerName,
+        category: contact.category || 'First Timer',
+        outcome,
+        promised,
+        attended,
+        serviceDate,
+        notes,
+      });
+
+      persistDirectoryLocal();
+      enqueueContactSync(contact);
+      recordLocalDeviceHeartbeat(`Logged Follow-Up: ${contact.contactName}`, contact.contactId);
+
+      document.getElementById('cFormNotes').value = '';
+      document.getElementById('cFormServiceDate').value = '';
+
+      const receipt = document.getElementById('cFormReceipt');
+      receipt.classList.remove('hidden');
+      receipt.innerHTML = `<strong>Follow-Up Report Saved (${esc(reportId)}):</strong> ${esc(contact.contactName)} (${esc(contact.contactId)}) &bull; Promised: ${esc(promised)} &bull; Attended: ${esc(attended)}`;
+
+      renderCallerViews();
+      evaluateNextDayFollowUpReminders(false);
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Syncing to Admin Dashboard...';
+      try {
+        await flushPendingSyncQueue();
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Submit First Timer Report';
+      }
+
+      showAppToast(`Follow-up report saved and synced for ${contact.contactName} (${contact.contactId}).`);
+    }
+
+    function sendViaHiddenIframe(url) {
+      return new Promise(resolve => {
+        try {
+          const iframe = document.createElement('iframe');
+          iframe.style.display = 'none';
+          iframe.src = url;
+          const done = () => {
+            try { iframe.remove(); } catch (e) {}
+            resolve();
+          };
+          iframe.onload = done;
+          iframe.onerror = done;
+          document.body.appendChild(iframe);
+          setTimeout(done, 3500);
+        } catch (e) {
+          resolve();
+        }
+      });
+    }
+
+    // =========================================================================
+    // CALLER VIEWS RENDERING & CONTACT SELECTION
+    // =========================================================================
+    function renderCallerViews() {
+      if (!currentSession || currentSession.role !== 'caller') return;
+      const myName = currentSession.callerName;
+      const q = (document.getElementById('callerGlobalSearchInput').value || '').trim().toLowerCase();
+      const catFilter = (document.getElementById('callerCategoryFilter').value || 'ALL');
+      const digits = q.replace(/\D/g, '');
+
+      const nextCidEl = document.getElementById('callerNewCid');
+      if (nextCidEl) nextCidEl.value = generateUniqueContactId();
+
+      const matchingList = directoryContacts.filter(c => {
+        if (deletedContactIds.has(String(c.contactId || '').toUpperCase())) return false;
+        const cCat = c.category || 'First Timer';
+        if (catFilter !== 'ALL' && cCat !== catFilter) return false;
+
+        if (!q) {
+          return (
+            String(c.assignedCaller || '').trim().toLowerCase() === myName.toLowerCase() ||
+            c.assignedCaller === 'Shared / Team Pool' ||
+            !c.assignedCaller
+          );
+        }
+        const shownPhone = displayPhoneNumber(c.phone || '');
+        const cleanPhone = shownPhone.replace(/\D/g, '');
+        return (
+          c.contactId.toLowerCase().includes(q) ||
+          c.contactName.toLowerCase().includes(q) ||
+          shownPhone.toLowerCase().includes(q) ||
+          (digits.length >= 4 && cleanPhone.includes(digits))
+        );
+      });
+
+      const titleEl = document.getElementById('callerContactsListTitle');
+      const metaEl = document.getElementById('callerGlobalSearchMeta');
+      const countPill = document.getElementById('callerContactsCountPill');
+
+      if (q) {
+        titleEl.textContent = 'Global Directory Search Results (All Callers)';
+        metaEl.innerHTML = matchingList.length
+          ? `<span class="text-emerald-700 font-bold">Found ${matchingList.length} matching contact(s) across the team directory.</span> Tap any contact to load into the report form.`
+          : `<span class="text-amber-800 font-bold">No existing contact found for "${esc(q)}".</span> You can add them using the form below.`;
+      } else {
+        titleEl.textContent = `Contacts Assigned to ${myName} & Shared Pool`;
+        metaEl.textContent = 'Tap any assigned contact below to load it into the report form and update follow-up status.';
+      }
+
+      countPill.textContent = `${matchingList.length} contact${matchingList.length === 1 ? '' : 's'}`;
+
+      const container = document.getElementById('callerContactsCardsContainer');
+      container.innerHTML = matchingList
+        .map(c => {
+          const st = getContactStats(c);
+          const shownPhone = displayPhoneNumber(c.phone || '');
+          const cCat = c.category || 'First Timer';
+          const catBadge =
+            cCat === 'Evangelism'
+              ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-100 text-purple-800 border border-purple-200">Evangelism</span>'
+              : '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-100 text-sky-800 border border-sky-200">First Timer</span>';
+          const autoBadge = c.autoReassignedDate
+            ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-900 border border-amber-300">Auto-Reassigned (${esc(c.autoReassignedDate)})</span>`
+            : '';
+
+          return `
+            <div onclick="selectContactForCallerForm('${esc(c.contactId)}')" class="p-3.5 rounded-xl border ${st.isChronic ? 'border-rose-300 bg-rose-50/30' : 'border-slate-200 bg-slate-50/60 hover:bg-indigo-50/40'} transition cursor-pointer space-y-2">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="text-xs font-mono font-bold text-indigo-700">${esc(c.contactId)}</span>
+                  <span class="text-sm font-extrabold text-slate-900">${esc(c.contactName)}</span>
+                  <span class="text-xs font-mono text-slate-600">${esc(shownPhone)}</span>
+                  ${catBadge}
+                  ${autoBadge}
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${String(c.assignedCaller || '').toLowerCase() === myName.toLowerCase() ? 'bg-indigo-100 text-indigo-800' : 'bg-slate-200 text-slate-800'}">
+                    ${esc(c.assignedCaller || 'Shared Pool')}
+                  </span>
+                  <button
+                    type="button"
+                    onclick="event.stopPropagation(); openContactDetailsFromReminder('${esc(c.contactId)}')"
+                    class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-200 hover:bg-slate-300 text-slate-800 cursor-pointer"
+                  >
+                    History
+                  </button>
+                  <button
+                    type="button"
+                    onclick="event.stopPropagation(); selectContactForCallerForm('${esc(c.contactId)}')"
+                    class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-indigo-600 hover:bg-indigo-700 text-white cursor-pointer"
+                  >
+                    Update Follow-Up
+                  </button>
+                </div>
+              </div>
+              <div class="text-xs text-slate-600 flex flex-wrap gap-x-3 gap-y-1">
+                <span>Last Caller: <b>${esc(st.lastCaller)}</b> (${esc(st.lastDate)})</span>
+                <span>Calls: <b>${st.callsCount}</b></span>
+                <span>Promised: <b>${st.promised}</b> / Attended: <b>${st.attended}</b></span>
+                ${st.isChronic ? '<span class="text-rose-700 font-bold">Chronic No-Show</span>' : ''}
+              </div>
+              <p class="text-xs text-slate-700 line-clamp-2">Latest: ${esc(st.lastNotes)}</p>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function selectContactForCallerForm(contactId) {
+      const c = directoryContacts.find(item => item.contactId.toUpperCase() === String(contactId).toUpperCase());
+      if (!c) return;
+      const shownPhone = displayPhoneNumber(c.phone || '');
+      const cCat = c.category || 'First Timer';
+
+      if (cCat === 'Evangelism') {
+        switchCallerEntryType('Evangelism');
+        document.getElementById('evFormName').value = c.contactName;
+        document.getElementById('evFormPhone').value = shownPhone;
+        if (c.evangelismType) {
+          document.getElementById('evFormType').value = c.evangelismType;
+        }
+        if (c.salvationStatus) {
+          document.getElementById('evFormSalvation').value = c.salvationStatus;
+        }
+        const formEl = document.getElementById('evangelismReportForm');
+        if (formEl) formEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        const respEl = document.getElementById('evFormResponse');
+        if (respEl) respEl.focus();
+      } else {
+        switchCallerEntryType('First Timer');
+        document.getElementById('cFormContactId').value = c.contactId;
+        document.getElementById('cFormPhone').value = shownPhone;
+        document.getElementById('cFormContactName').value = c.contactName;
+        const formEl = document.getElementById('firstTimerReportForm');
+        if (formEl) formEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        const notesEl = document.getElementById('cFormNotes');
+        if (notesEl) notesEl.focus();
+      }
+      showAppToast(`Loaded ${c.contactName} (${c.contactId}) into ${cCat} report form — enter update and submit.`);
+    }
+
+    function checkCallerNewPhoneDuplicate() {
+      const inputEl = document.getElementById('callerNewPhone');
+      const alertEl = document.getElementById('callerDuplicatePhoneAlert');
+      const submitBtn = document.getElementById('callerAddContactSubmitBtn');
+      const digits = normalizePhoneDigits(inputEl.value);
+
+      if (digits.length < 7) {
+        alertEl.classList.add('hidden');
+        alertEl.innerHTML = '';
+        if (submitBtn) submitBtn.disabled = false;
+        return null;
+      }
+
+      const match = directoryContacts.find(
+        c => !deletedContactIds.has(String(c.contactId || '').toUpperCase()) && normalizePhoneDigits(c.phone) === digits
+      );
+      if (match) {
+        const shownPhone = displayPhoneNumber(match.phone);
+        alertEl.classList.remove('hidden');
+        alertEl.innerHTML = `
+          <div class="font-extrabold text-rose-800">Duplicate Phone Number Blocked — Contact Already Exists!</div>
+          <div>Phone <b>${esc(shownPhone)}</b> belongs to <b>${esc(match.contactName)}</b> (<span class="font-mono font-bold">${esc(match.contactId)}</span>) &bull; Category: <b>${esc(match.category || 'First Timer')}</b>. Please crosscheck the phone number.</div>
+          <button type="button" onclick="selectContactForCallerForm('${esc(match.contactId)}')" class="mt-1 px-3 py-1 rounded-lg bg-rose-700 hover:bg-rose-800 text-white font-bold text-[11px] cursor-pointer">
+            Load ${esc(match.contactName)} (${esc(match.contactId)}) Into Report Form Instead
+          </button>
+        `;
+        if (submitBtn) submitBtn.disabled = true;
+        return match;
+      }
+
+      alertEl.classList.add('hidden');
+      alertEl.innerHTML = '';
+      if (submitBtn) submitBtn.disabled = false;
+      return null;
+    }
+
+    async function callerAddNewContact(e) {
+      e.preventDefault();
+      if (!currentSession || currentSession.role !== 'caller') return;
+      const phone = displayPhoneNumber(document.getElementById('callerNewPhone').value.trim());
+      const name = document.getElementById('callerNewName').value.trim();
+      const cat = document.getElementById('callerNewCategory').value;
+      const poolChoice = document.getElementById('callerNewPool').value;
+      const assignedPool = poolChoice === 'SELF' ? currentSession.callerName : 'Shared / Team Pool';
+
+      const duplicateMatch = checkCallerNewPhoneDuplicate();
+      if (duplicateMatch) {
+        showAppToast(`Duplicate phone number: ${phone} already belongs to ${duplicateMatch.contactName} (${duplicateMatch.contactId}). Please crosscheck.`);
+        return;
+      }
+
+      const cid = generateUniqueContactId();
+      const stamp = `${getTodayIsoLocal()} ${getCurrentTimeLocal24()}`;
+      const newContact = {
+        contactId: cid,
+        contactName: name,
+        phone,
+        category: cat,
+        assignedCaller: assignedPool,
+        lastUpdatedAt: stamp,
+        autoReassignedDate: '',
+        history: [],
+      };
+      directoryContacts.push(newContact);
+      persistDirectoryLocal();
+      enqueueContactSync(newContact);
+      recordLocalDeviceHeartbeat(`Added Contact: ${name}`, cid);
+
+      document.getElementById('callerNewPhone').value = '';
+      document.getElementById('callerNewName').value = '';
+      document.getElementById('callerNewCid').value = generateUniqueContactId();
+      checkCallerNewPhoneDuplicate();
+      renderCallerViews();
+      selectContactForCallerForm(cid);
+
+      await flushPendingSyncQueue();
+      showAppToast(`New ${cat} contact ${name} (${cid}) saved and synced.`);
+    }
+
+    function autoFillServiceDateIfYes() {
+      const att = document.getElementById('cFormAttended').value;
+      const sDate = document.getElementById('cFormServiceDate');
+      if (att === 'Yes' && !sDate.value) {
+        sDate.value = document.getElementById('cFormCallDate').value || getTodayIsoLocal();
+      }
+    }
+
+    // =========================================================================
+    // LEADERSHIP / ADMIN DASHBOARD & WEEKLY/MONTHLY/ANNUAL CHARTS
+    // =========================================================================
+    function setChartPeriod(period) {
+      activeChartPeriod = period;
+      ['weekly', 'monthly', 'annual'].forEach(p => {
+        const btn = document.getElementById('chartPeriodBtn' + p.charAt(0).toUpperCase() + p.slice(1));
+        if (!btn) return;
+        btn.className =
+          p === period
+            ? 'px-3 py-1.5 rounded-lg text-xs font-extrabold transition cursor-pointer bg-slate-900 text-white'
+            : 'px-3 py-1.5 rounded-lg text-xs font-extrabold transition cursor-pointer text-slate-600 hover:text-slate-900';
+      });
+      renderPeriodCharts();
+    }
+
+    function getWeekStartIso(isoDate) {
+      const clean = extractIsoDateOnly(isoDate);
+      if (!clean) return '';
+      const parts = clean.split('-').map(Number);
+      const d = new Date(parts[0], parts[1] - 1, parts[2]);
+      if (isNaN(d.getTime())) return '';
+      const day = d.getDay();
+      const diff = d.getDate() - day + (day === 0 ? -6 : 1);
+      d.setDate(diff);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function renderPeriodCharts() {
+      if (typeof Chart === 'undefined') return;
+      const allEvents = [];
+      directoryContacts.forEach(c => {
+        if (deletedContactIds.has(String(c.contactId || '').toUpperCase())) return;
+        const hist = deduplicateHistoryEntries(c.history);
+        hist.forEach(h => {
+          allEvents.push({
+            date: extractIsoDateOnly(h.date || h.callDateTime || h.timestamp) || getTodayIsoLocal(),
+            category: h.category || c.category || 'First Timer',
+            outcome: h.outcome || h.callOutcome || 'Logged',
+            promised: String(h.promised || h.promisedToAttend || '').toLowerCase() === 'yes',
+            attended: String(h.attended || h.attendedService || '').toLowerCase() === 'yes',
+          });
+        });
+      });
+
+      const now = new Date();
+      const bucketKeys = [];
+      const bucketLabels = [];
+
+      if (activeChartPeriod === 'weekly') {
+        for (let i = 7; i >= 0; i--) {
+          const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i * 7);
+          const wk = getWeekStartIso(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`);
+          if (!bucketKeys.includes(wk)) {
+            bucketKeys.push(wk);
+            bucketLabels.push('Wk ' + wk.slice(5));
+          }
+        }
+        document.getElementById('periodActivityChartTitle').textContent = 'Weekly Outreach Activity (Last 8 Weeks)';
+        document.getElementById('periodResponseChartTitle').textContent = 'Weekly Response & Outcome Summary';
+      } else if (activeChartPeriod === 'monthly') {
+        for (let i = 11; i >= 0; i--) {
+          const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+          const mk = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+          bucketKeys.push(mk);
+          bucketLabels.push(d.toLocaleDateString('en-US', { month: 'short', year: '2-digit' }));
+        }
+        document.getElementById('periodActivityChartTitle').textContent = 'Monthly Outreach Activity (Last 12 Months)';
+        document.getElementById('periodResponseChartTitle').textContent = 'Monthly Response & Outcome Summary';
+      } else {
+        const curYear = now.getFullYear();
+        for (let y = curYear - 3; y <= curYear; y++) {
+          bucketKeys.push(String(y));
+          bucketLabels.push(String(y));
+        }
+        document.getElementById('periodActivityChartTitle').textContent = 'Annual Outreach Activity (Yearly Comparison)';
+        document.getElementById('periodResponseChartTitle').textContent = 'Annual Response & Outcome Summary';
+      }
+
+      const matchesBucket = (evDate, bKey) => {
+        if (activeChartPeriod === 'weekly') return getWeekStartIso(evDate) === bKey;
+        if (activeChartPeriod === 'monthly') return evDate.startsWith(bKey);
+        return evDate.startsWith(bKey);
+      };
+
+      const evData = bucketKeys.map(bk => allEvents.filter(e => matchesBucket(e.date, bk) && e.category === 'Evangelism').length);
+      const ftData = bucketKeys.map(bk => allEvents.filter(e => matchesBucket(e.date, bk) && e.category !== 'Evangelism').length);
+      const attData = bucketKeys.map(bk => allEvents.filter(e => matchesBucket(e.date, bk) && e.attended).length);
+
+      const actCtx = document.getElementById('periodActivityChart').getContext('2d');
+      if (periodActivityChart) periodActivityChart.destroy();
+      periodActivityChart = new Chart(actCtx, {
+        type: 'bar',
+        data: {
+          labels: bucketLabels,
+          datasets: [
+            { label: 'Evangelism', data: evData, backgroundColor: '#7C3AED', borderRadius: 5 },
+            { label: 'First Timers', data: ftData, backgroundColor: '#0284C7', borderRadius: 5 },
+            { label: 'Confirmed Attended', data: attData, backgroundColor: '#059669', borderRadius: 5 },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: 'bottom' } },
+          scales: { y: { beginAtZero: true, ticks: { precision: 0 } } },
+        },
+      });
+
+      const firstBucket = bucketKeys[0] || '';
+      const periodEvents = allEvents.filter(e => {
+        if (activeChartPeriod === 'weekly') return getWeekStartIso(e.date) >= firstBucket;
+        return e.date >= firstBucket;
+      });
+
+      const outcomeCounts = {};
+      periodEvents.forEach(e => {
+        const key = e.outcome || 'Other';
+        outcomeCounts[key] = (outcomeCounts[key] || 0) + 1;
+      });
+
+      const respCtx = document.getElementById('periodResponseChart').getContext('2d');
+      if (periodResponseChart) periodResponseChart.destroy();
+      periodResponseChart = new Chart(respCtx, {
+        type: 'doughnut',
+        data: {
+          labels: Object.keys(outcomeCounts).length ? Object.keys(outcomeCounts) : ['No Activity Yet'],
+          datasets: [
+            {
+              data: Object.keys(outcomeCounts).length ? Object.values(outcomeCounts) : [1],
+              backgroundColor: ['#4F46E5', '#059669', '#7C3AED', '#D97706', '#E11D48', '#0284C7'],
+              borderWidth: 2,
+              borderColor: '#FFFFFF',
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: 'bottom' } },
+        },
+      });
+    }
+
+    function renderLeadershipViews() {
+      const visibleContacts = directoryContacts.filter(c => !deletedContactIds.has(String(c.contactId || '').toUpperCase()));
+      const callers = ['Uno', 'Joel', 'Grace', 'Ruth', 'Nancy'];
+      let totalCalls = 0;
+      let totalPromised = 0;
+      let totalAttended = 0;
+      let chronicCount = 0;
+      let evangelismContactsCount = 0;
+      let firstTimersCount = 0;
+
+      visibleContacts.forEach(c => {
+        const st = getContactStats(c);
+        totalCalls += st.callsCount;
+        totalPromised += st.promised;
+        totalAttended += st.attended;
+        if (st.isChronic) chronicCount++;
+        if ((c.category || 'First Timer') === 'Evangelism') evangelismContactsCount++;
+        else firstTimersCount++;
+      });
+
+      document.getElementById('lKpiContacts').textContent = visibleContacts.length;
+      document.getElementById('lKpiEvangelism').textContent = evangelismContactsCount;
+      document.getElementById('lKpiFirstTimers').textContent = firstTimersCount;
+      document.getElementById('lKpiPromised').textContent = totalPromised;
+      document.getElementById('lKpiAttended').textContent = totalAttended;
+      document.getElementById('lKpiChronic').textContent = chronicCount;
+
+      const assignSel = document.getElementById('adminAssignContactSelect');
+      if (assignSel) {
+        assignSel.innerHTML = visibleContacts
+          .map(c => `<option value="${esc(c.contactId)}">${esc(c.contactId)} — ${esc(c.contactName)} (${esc(c.assignedCaller)})</option>`)
+          .join('');
+      }
+      const adminCidInp = document.getElementById('adminNewCid');
+      if (adminCidInp) adminCidInp.value = generateUniqueContactId();
+
+      const activityContainer = document.getElementById('callerActivityCards');
+      const callsArr = [];
+      const promisesArr = [];
+      const attendedArr = [];
+
+      activityContainer.innerHTML = callers
+        .map(name => {
+          let calls = 0;
+          let promised = 0;
+          let attended = 0;
+          const assignedCount = visibleContacts.filter(
+            c => String(c.assignedCaller || '').trim().toLowerCase() === name.toLowerCase()
+          ).length;
+
+          visibleContacts.forEach(c => {
+            deduplicateHistoryEntries(c.history).forEach(h => {
+              if ((h.caller || h.callerName || '').toLowerCase() === name.toLowerCase()) {
+                calls++;
+                if ((h.promised || h.promisedToAttend) === 'Yes') promised++;
+                if ((h.attended || h.attendedService) === 'Yes') attended++;
+              }
+            });
+          });
+
+          callsArr.push(calls);
+          promisesArr.push(promised);
+          attendedArr.push(attended);
+
+          return `
+            <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 space-y-1">
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-extrabold text-slate-900">${name}</span>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800">${assignedCount} assigned</span>
+              </div>
+              <div class="text-xs text-slate-600 flex gap-3">
+                <span>Calls: <b>${calls}</b></span>
+                <span>Promised: <b>${promised}</b></span>
+                <span>Attended: <b class="text-emerald-700">${attended}</b></span>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      if (typeof Chart !== 'undefined') {
+        const ctx = document.getElementById('leadershipCallerChart').getContext('2d');
+        if (leadershipCallerChart) leadershipCallerChart.destroy();
+        leadershipCallerChart = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: callers,
+            datasets: [
+              { label: 'Calls', data: callsArr, backgroundColor: '#0F172A', borderRadius: 5 },
+              { label: 'Promised', data: promisesArr, backgroundColor: '#4F46E5', borderRadius: 5 },
+              { label: 'Attended', data: attendedArr, backgroundColor: '#059669', borderRadius: 5 },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { position: 'bottom' } },
+            scales: { y: { beginAtZero: true, ticks: { precision: 0 } } },
+          },
+        });
+      }
+
+      renderPeriodCharts();
+
+      const catFilter = document.getElementById('leadershipCategoryFilter').value;
+      const callerFilter = document.getElementById('leadershipCallerFilter').value;
+      const searchQ = (document.getElementById('leadershipSearchInput').value || '').trim().toLowerCase();
+
+      const filtered = visibleContacts.filter(c => {
+        const cCat = c.category || 'First Timer';
+        if (catFilter !== 'ALL' && cCat !== catFilter) return false;
+        const st = getContactStats(c);
+        if (callerFilter !== 'ALL') {
+          if (
+            String(c.assignedCaller || '').toLowerCase() !== callerFilter.toLowerCase() &&
+            String(st.lastCaller || '').toLowerCase() !== callerFilter.toLowerCase()
+          ) return false;
+        }
+        if (searchQ) {
+          const hay = [c.contactId, c.contactName, displayPhoneNumber(c.phone || ''), c.assignedCaller, cCat, st.lastCaller, st.lastNotes].join(' ').toLowerCase();
+          if (!hay.includes(searchQ)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('leadershipTableBody').innerHTML = filtered
+        .map(c => {
+          const st = getContactStats(c);
+          const shownPhone = displayPhoneNumber(c.phone || '');
+          const cCat = c.category || 'First Timer';
+          const catBadge =
+            cCat === 'Evangelism'
+              ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-purple-100 text-purple-800">Evangelism</span>'
+              : '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-sky-100 text-sky-800">First Timer</span>';
+          const badge = st.isChronic
+            ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800">Chronic No-Show</span>'
+            : st.attended >= 1
+            ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">Attended</span>'
+            : '<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700">Active</span>';
+          return `
+            <tr onclick="openContactDetailsFromReminder('${esc(c.contactId)}')" class="hover:bg-indigo-50/40 cursor-pointer transition">
+              <td class="px-3.5 py-3 font-mono font-bold text-indigo-700 whitespace-nowrap">${esc(c.contactId)}</td>
+              <td class="px-3.5 py-3 whitespace-nowrap">${catBadge}</td>
+              <td class="px-3.5 py-3">
+                <div class="font-bold text-slate-900">${esc(c.contactName)}</div>
+                <div class="text-xs font-mono text-slate-500">${esc(shownPhone || '—')}</div>
+              </td>
+              <td class="px-3.5 py-3 font-semibold text-slate-800 whitespace-nowrap">${esc(c.assignedCaller)}</td>
+              <td class="px-3.5 py-3 font-semibold text-indigo-700 whitespace-nowrap">${esc(st.lastCaller)}</td>
+              <td class="px-3.5 py-3 text-center font-bold">${st.callsCount}</td>
+              <td class="px-3.5 py-3 text-center font-semibold">${st.promised} / ${st.attended}</td>
+              <td class="px-3.5 py-3 whitespace-nowrap">${badge}</td>
+              <td class="px-3.5 py-3 text-xs text-slate-600 max-w-xs truncate">${esc(st.lastNotes)}</td>
+            </tr>
+          `;
+        })
+        .join('');
+    }
+
+    // =========================================================================
+    // SHARE CONTACTS MODAL (ADMIN BATCH COPY NAMES & PHONE NUMBERS)
+    // =========================================================================
+    function openShareContactsModal() {
+      if (!currentSession || currentSession.role !== 'creator') return;
+      const cat = document.getElementById('shareContactsCategory').value;
+      const count = Math.max(1, parseInt(document.getElementById('shareContactsCount').value, 10) || 10);
+      const poolFilter = document.getElementById('shareContactsPoolFilter').value;
+
+      const matching = directoryContacts
+        .filter(c => {
+          if (deletedContactIds.has(String(c.contactId || '').toUpperCase())) return false;
+          const cCat = c.category || 'First Timer';
+          if (cCat !== cat) return false;
+          if (poolFilter !== 'ALL' && c.assignedCaller !== poolFilter) return false;
+          return Boolean(displayPhoneNumber(c.phone || ''));
+        })
+        .slice(0, count);
+
+      const lines = matching.map((c, idx) => `${idx + 1}. ${c.contactName} - ${displayPhoneNumber(c.phone)}`);
+      document.getElementById('shareContactsModalTitle').textContent = `Share ${cat} Contacts (${matching.length} of ${count} requested)`;
+      document.getElementById('shareContactsModalSub').textContent =
+        matching.length > 0
+          ? 'Formatted Names & Phone Numbers ready to copy and send on WhatsApp or SMS.'
+          : 'No contacts with phone numbers found in that category/pool yet.';
+      document.getElementById('shareContactsOutputText').value = lines.join('\n');
+      document.getElementById('shareContactsCopyStatus').textContent = '';
+      document.getElementById('shareContactsModal').classList.remove('hidden');
+    }
+
+    function closeShareContactsModal() {
+      document.getElementById('shareContactsModal').classList.add('hidden');
+    }
+
+    function copySharedContactsToClipboard() {
+      const textarea = document.getElementById('shareContactsOutputText');
+      if (!textarea.value.trim()) {
+        showAppToast('No contacts available to copy.');
+        return;
+      }
+      textarea.select();
+      textarea.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+      } catch (e) {}
+      document.getElementById('shareContactsCopyStatus').textContent = 'Copied to clipboard!';
+      showAppToast('Contacts list (Names & Phone Numbers) copied to clipboard.');
+    }
+
+    // =========================================================================
+    // CONTACT DETAILS MODAL & ADMIN FULL EDIT / PERMANENT DELETE
+    // =========================================================================
+    function openContactDetailsFromReminder(contactId) {
+      const contact = directoryContacts.find(c => String(c.contactId || '').toUpperCase() === String(contactId || '').toUpperCase());
+      if (!contact) return;
+
+      const st = getContactStats(contact);
+      const shownPhone = displayPhoneNumber(contact.phone || '');
+      const isCreatorAdmin = currentSession && currentSession.role === 'creator';
+      const cCat = contact.category || 'First Timer';
+
+      document.getElementById('detailModalTitle').textContent = `${contact.contactName} (${contact.contactId})`;
+      document.getElementById('detailModalSub').textContent =
+        `Category: ${cCat} • Phone: ${shownPhone || '—'} • Assigned: ${contact.assignedCaller} • Last Caller: ${st.lastCaller}`;
+
+      const metaEditor = document.getElementById('adminContactMetaEditor');
+      if (isCreatorAdmin) {
+        metaEditor.classList.remove('hidden');
+        document.getElementById('editMetaName').value = contact.contactName;
+        document.getElementById('editMetaPhone').value = shownPhone;
+        document.getElementById('editMetaEvType').value = contact.evangelismType || '';
+        document.getElementById('editMetaSalvation').value = contact.salvationStatus || '';
+        document.getElementById('editMetaCategory').value = cCat;
+        document.getElementById('editMetaAssigned').value = contact.assignedCaller || 'Shared / Team Pool';
+        document.getElementById('saveContactMetaBtn').onclick = () => saveAdminContactProfile(contact.contactId);
+        document.getElementById('deleteFullContactBtn').onclick = () => adminDeleteFullContact(contact.contactId);
+      } else {
+        metaEditor.classList.add('hidden');
+      }
+
+      const hist = deduplicateHistoryEntries(contact.history).slice().reverse();
+      document.getElementById('detailModalBody').innerHTML = `
+        <div class="p-3 rounded-xl bg-indigo-50/70 border border-indigo-200 flex items-center justify-between flex-wrap gap-2">
+          <div>
+            <div class="font-bold text-slate-900">Quick Call / Check-Up</div>
+            <div class="text-[11px] text-slate-600">Calls: <b>${st.callsCount}</b> &bull; Promised: <b>${st.promised}</b> &bull; Attended: <b>${st.attended}</b></div>
+          </div>
+          ${shownPhone ? `<a href="tel:${esc(shownPhone)}" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-bold text-xs">Call ${esc(shownPhone)}</a>` : ''}
+        </div>
+        <div class="space-y-2">
+          ${
+            hist.length
+              ? hist
+                  .map(h => {
+                    const entryReportId = String(h.reportId || '').trim();
+                    const entryDate = extractIsoDateOnly(h.date || h.callDateTime || h.timestamp);
+                    const entryCaller = String(h.caller || h.callerName || '').trim();
+                    const entryNotes = String(h.notes || '').trim();
+                    const evType = String(h.evangelismType || contact.evangelismType || '').trim();
+                    const salStatus = String(h.salvationStatus || contact.salvationStatus || '').trim();
+                    return `
+                <div class="p-3 rounded-xl border border-slate-200 bg-slate-50 space-y-1.5">
+                  <div class="flex items-center justify-between gap-2 font-bold text-slate-900">
+                    <span>${esc(formatDisplayDateTime(h.timestamp || h.callDateTime, h.date))} &bull; Caller: ${esc(entryCaller || '—')}</span>
+                    <span class="text-indigo-700 text-right">${esc(h.outcome || h.callOutcome || '')}</span>
+                  </div>
+                  ${evType || salStatus ? `<div class="text-[11px] font-semibold text-purple-800 bg-purple-50 border border-purple-200 rounded-lg px-2.5 py-1">${evType ? `Type: ${esc(evType)}` : ''}${evType && salStatus ? ' • ' : ''}${salStatus ? `Status: ${esc(salStatus)}` : ''}</div>` : ''}
+                  <div class="flex items-center justify-between gap-2 flex-wrap">
+                    <div class="text-slate-600">Promised: <b>${esc(h.promised || h.promisedToAttend || '—')}</b> &bull; Attended: <b>${esc(h.attended || h.attendedService || 'Pending')}</b></div>
+                    ${
+                      isCreatorAdmin
+                        ? `<div class="flex items-center gap-1.5 shrink-0">
+                            <button
+                              type="button"
+                              onclick="openAdminEditEntryModal('${esc(contact.contactId)}', '${esc(entryReportId)}', '${esc(entryDate)}', '${esc(entryCaller)}', '${esc(entryNotes)}')"
+                              class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-indigo-100 hover:bg-indigo-600 text-indigo-800 hover:text-white border border-indigo-200 transition cursor-pointer"
+                            >
+                              Edit Entry
+                            </button>
+                            <button
+                              type="button"
+                              onclick="adminDeleteHistoryEntry('${esc(contact.contactId)}', '${esc(entryReportId)}', '${esc(entryDate)}', '${esc(entryCaller)}', '${esc(entryNotes)}')"
+                              class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-rose-100 hover:bg-rose-600 text-rose-800 hover:text-white border border-rose-200 transition cursor-pointer"
+                            >
+                              Delete
+                            </button>
+                          </div>`
+                        : ''
+                    }
+                  </div>
+                  <p class="text-slate-700">${esc(entryNotes)}</p>
+                </div>
+              `;
+                  })
+                  .join('')
+              : '<p class="text-slate-500">No entries logged yet.</p>'
+          }
+        </div>
+      `;
+
+      const logBtn = document.getElementById('detailModalLogBtn');
+      if (currentSession && currentSession.role === 'caller') {
+        logBtn.classList.remove('hidden');
+        logBtn.onclick = () => {
+          closeContactDetailModal();
+          selectContactForCallerForm(contact.contactId);
+        };
+      } else {
+        logBtn.classList.add('hidden');
+      }
+
+      document.getElementById('contactDetailModal').classList.remove('hidden');
+    }
+
+    function closeContactDetailModal() {
+      document.getElementById('contactDetailModal').classList.add('hidden');
+    }
+
+    async function saveAdminContactProfile(contactId) {
+      if (!currentSession || currentSession.role !== 'creator') return;
+      const contact = directoryContacts.find(c => String(c.contactId || '').toUpperCase() === String(contactId || '').toUpperCase());
+      if (!contact) return;
+
+      const newName = document.getElementById('editMetaName').value.trim();
+      const newPhone = displayPhoneNumber(document.getElementById('editMetaPhone').value.trim());
+      const newEvType = document.getElementById('editMetaEvType').value;
+      const newSalvation = document.getElementById('editMetaSalvation').value;
+      const newCategory = document.getElementById('editMetaCategory').value;
+      const newAssigned = document.getElementById('editMetaAssigned').value;
+
+      if (!newName) return;
+
+      const normDigits = normalizePhoneDigits(newPhone);
+      if (normDigits.length >= 7) {
+        const dup = directoryContacts.find(
+          c =>
+            c.contactId.toUpperCase() !== contact.contactId.toUpperCase() &&
+            !deletedContactIds.has(c.contactId.toUpperCase()) &&
+            normalizePhoneDigits(c.phone) === normDigits
+        );
+        if (dup) {
+          showAppToast(`Duplicate Phone Number! ${newPhone} belongs to ${dup.contactName} (${dup.contactId}). Please crosscheck.`);
+          return;
+        }
+      }
+
+      contact.contactName = newName;
+      contact.phone = newPhone;
+      contact.evangelismType = newEvType;
+      contact.salvationStatus = newSalvation;
+      contact.category = newCategory;
+      contact.assignedCaller = newAssigned;
+      contact.lastUpdatedAt = `${getTodayIsoLocal()} ${getCurrentTimeLocal24()}`;
+
+      persistDirectoryLocal();
+      enqueueContactSync(contact);
+      renderLeadershipViews();
+      openContactDetailsFromReminder(contactId);
+      showAppToast(`Updated profile for ${newName} (${contactId}).`);
+      await flushPendingSyncQueue();
+    }
+
+    async function adminDeleteFullContact(contactId) {
+      if (!currentSession || currentSession.role !== 'creator') return;
+      const cid = String(contactId || '').trim().toUpperCase();
+      const contact = directoryContacts.find(c => String(c.contactId || '').toUpperCase() === cid);
+      const label = contact ? `${contact.contactName} (${cid})` : cid;
+
+      deletedContactIds.add(cid);
+      directoryContacts = directoryContacts.filter(c => String(c.contactId || '').toUpperCase() !== cid);
+      pendingWriteQueue = pendingWriteQueue.filter(
+        q => !(q.action === 'upsert' && q.payload && String(q.payload.contactId || '').toUpperCase() === cid)
+      );
+      pendingWriteQueue.push({
+        queueId: 'DEL-' + Date.now() + '-' + Math.floor(Math.random() * 10000),
+        action: 'delete',
+        contactId: cid,
+      });
+
+      persistDirectoryLocal();
+      saveSyncMetaLocal();
+      closeContactDetailModal();
+      renderLeadershipViews();
+      showAppToast(`Permanently deleted ${label} from directory.`);
+      await flushPendingSyncQueue();
+    }
+
+    function openAdminEditEntryModal(contactId, reportId, entryDate, entryCaller, entryNotes) {
+      if (!currentSession || currentSession.role !== 'creator') return;
+      const contact = directoryContacts.find(c => String(c.contactId || '').toUpperCase() === String(contactId || '').toUpperCase());
+      if (!contact || !Array.isArray(contact.history)) return;
+
+      const entry = contact.history.find(h => {
+        const hRid = String(h.reportId || '').trim();
+        if (reportId && hRid && hRid.toUpperCase() === reportId.toUpperCase()) return true;
+        const sameDate = extractIsoDateOnly(h.date || h.callDateTime || h.timestamp) === entryDate;
+        const sameCaller = String(h.caller || h.callerName || '').trim().toLowerCase() === entryCaller.toLowerCase();
+        const sameNotes = String(h.notes || '').trim().toLowerCase() === entryNotes.toLowerCase();
+        return sameDate && sameCaller && sameNotes;
+      });
+
+      if (!entry) return;
+      editingEntryContext = { contactId, reportId, origDate: entryDate, origCaller: entryCaller, origNotes: entryNotes, entryRef: entry };
+
+      document.getElementById('editEntryModalSub').textContent = `${contact.contactName} (${contact.contactId})`;
+      document.getElementById('editEntryCaller').value = entry.caller || entry.callerName || 'Uno';
+      document.getElementById('editEntryDate').value = extractIsoDateOnly(entry.date || entry.callDateTime) || getTodayIsoLocal();
+      document.getElementById('editEntryCategory').value = entry.category || contact.category || 'First Timer';
+      document.getElementById('editEntryOutcome').value = entry.outcome || entry.callOutcome || 'Promised to Attend';
+      document.getElementById('editEntryPromised').value = entry.promised || entry.promisedToAttend || 'Yes';
+      document.getElementById('editEntryAttended').value = entry.attended || entry.attendedService || 'Pending';
+      document.getElementById('editEntryServiceDate').value = extractIsoDateOnly(entry.serviceDate || entry.serviceAttendanceDate) || '';
+      document.getElementById('editEntryEvType').value = entry.evangelismType || '';
+      document.getElementById('editEntryNotes').value = entry.notes || '';
+
+      document.getElementById('adminEditEntryModal').classList.remove('hidden');
+    }
+
+    function closeAdminEditEntryModal() {
+      document.getElementById('adminEditEntryModal').classList.add('hidden');
+      editingEntryContext = null;
+    }
+
+    async function saveAdminEditedEntry(e) {
+      e.preventDefault();
+      if (!currentSession || currentSession.role !== 'creator' || !editingEntryContext) return;
+      const { contactId, entryRef } = editingEntryContext;
+      const contact = directoryContacts.find(c => String(c.contactId || '').toUpperCase() === String(contactId || '').toUpperCase());
+      if (!contact || !entryRef) return;
+
+      const newCaller = document.getElementById('editEntryCaller').value;
+      const newDate = document.getElementById('editEntryDate').value || getTodayIsoLocal();
+      const newCategory = document.getElementById('editEntryCategory').value;
+      const newOutcome = document.getElementById('editEntryOutcome').value;
+      const newPromised = document.getElementById('editEntryPromised').value;
+      const newAttended = document.getElementById('editEntryAttended').value;
+      const newServiceDate = document.getElementById('editEntryServiceDate').value || '';
+      const newEvType = document.getElementById('editEntryEvType').value.trim();
+      const newNotes = document.getElementById('editEntryNotes').value.trim();
+
+      entryRef.caller = newCaller;
+      entryRef.date = newDate;
+      entryRef.timestamp = `${newDate} ${getCurrentTimeLocal24()}`;
+      entryRef.category = newCategory;
+      entryRef.outcome = newOutcome;
+      entryRef.promised = newPromised;
+      entryRef.attended = newAttended;
+      entryRef.serviceDate = newServiceDate;
+      entryRef.evangelismType = newEvType;
+      entryRef.notes = newNotes;
+
+      contact.category = newCategory;
+      contact.lastUpdatedAt = `${getTodayIsoLocal()} ${getCurrentTimeLocal24()}`;
+
+      persistDirectoryLocal();
+      enqueueContactSync(contact);
+      closeAdminEditEntryModal();
+      renderLeadershipViews();
+      openContactDetailsFromReminder(contactId);
+      showAppToast(`Saved changes to entry for ${contact.contactName} (${contactId}).`);
+      await flushPendingSyncQueue();
+    }
+
+    async function adminDeleteHistoryEntry(contactId, reportId, entryDate, entryCaller, entryNotes) {
+      if (!currentSession || currentSession.role !== 'creator') return;
+      const contact = directoryContacts.find(c => String(c.contactId || '').toUpperCase() === String(contactId || '').toUpperCase());
+      if (!contact || !Array.isArray(contact.history)) return;
+
+      contact.history = contact.history.filter(h => {
+        const hRid = String(h.reportId || '').trim();
+        if (reportId && hRid && hRid.toUpperCase() === reportId.toUpperCase()) return false;
+        const sameDate = extractIsoDateOnly(h.date || h.callDateTime || h.timestamp) === entryDate;
+        const sameCaller = String(h.caller || h.callerName || '').trim().toLowerCase() === entryCaller.toLowerCase();
+        const sameNotes = String(h.notes || '').trim().toLowerCase() === entryNotes.toLowerCase();
+        return !(sameDate && sameCaller && sameNotes);
+      });
+
+      persistDirectoryLocal();
+      enqueueContactSync(contact);
+      renderLeadershipViews();
+      openContactDetailsFromReminder(contactId);
+      showAppToast(`Deleted entry for ${contact.contactName} (${contactId}).`);
+      await flushPendingSyncQueue();
+    }
+
+    // =========================================================================
+    // ALERTS & NOTIFICATIONS (NEXT-DAY PROMISE + 2-MONTH AUTO-REASSIGNMENT)
+    // =========================================================================
+    function getDueFollowUpsForCurrentUser() {
+      if (!currentSession) return [];
+      const todayIso = getTodayIsoLocal();
+      const isCaller = currentSession.role === 'caller';
+      const myCallerName = (currentSession.callerName || '').trim().toLowerCase();
+
+      const dueItems = [];
+      directoryContacts.forEach(c => {
+        if (deletedContactIds.has(String(c.contactId || '').toUpperCase())) return;
+        const hist = deduplicateHistoryEntries(c.history);
+        if (!hist.length) return;
+        const latest = hist[hist.length - 1];
+        const lastCaller = String(latest.caller || latest.callerName || '').trim();
+
+        if (c.autoReassignedDate && !isContactMarkedWrongNumber(c)) {
+          if (!isCaller || String(c.assignedCaller || '').toLowerCase() === myCallerName) {
+            dueItems.push({
+              type: 'reassigned',
+              contactId: c.contactId,
+              contactName: c.contactName,
+              phone: displayPhoneNumber(c.phone || ''),
+              lastCaller: c.assignedCaller || lastCaller,
+              serviceDate: c.autoReassignedDate,
+              badgeText: '2-Month Reassigned',
+              subText: `Inactive for 2 months — automatically reassigned to ${c.assignedCaller || lastCaller}.`,
+            });
+            return;
+          }
+        }
+
+        const promised = String(latest.promised || latest.promisedToAttend || '').toLowerCase() === 'yes';
+        const attendedRaw = String(latest.attended || latest.attendedService || '').trim().toLowerCase();
+        if (!promised || attendedRaw === 'yes') return;
+        if (isCaller && lastCaller.toLowerCase() !== myCallerName) return;
+
+        const targetServiceDate =
+          extractIsoDateOnly(latest.serviceDate || latest.serviceAttendanceDate) ||
+          getNextSundayAfterDate(latest.date || latest.callDateTime);
+
+        if (!targetServiceDate) return;
+        const reminderTriggerDate = addDaysIso(targetServiceDate, 1);
+
+        if (reminderTriggerDate && todayIso >= reminderTriggerDate) {
+          dueItems.push({
+            type: 'service_check',
+            contactId: c.contactId,
+            contactName: c.contactName,
+            phone: displayPhoneNumber(c.phone || ''),
+            lastCaller,
+            serviceDate: targetServiceDate,
+            badgeText: 'Service Check-Up',
+            subText: `Promised Service: ${targetServiceDate} • Last Caller: ${lastCaller}`,
+          });
+        }
+      });
+
+      return dueItems;
+    }
+
+    function evaluateNextDayFollowUpReminders(triggerBrowserPopups) {
+      const dueItems = getDueFollowUpsForCurrentUser();
+      const badge = document.getElementById('notifBadgeCount');
+      const banner = document.getElementById('dueFollowUpBanner');
+      const listEl = document.getElementById('dueFollowUpList');
+      const headingEl = document.getElementById('dueFollowUpHeading');
+      const permBtn = document.getElementById('enableDeviceNotifBtn');
+
+      if (permBtn && typeof Notification !== 'undefined' && Notification.permission === 'granted') {
+        permBtn.classList.add('hidden');
+      }
+
+      if (!dueItems.length) {
+        if (badge) badge.classList.add('hidden');
+        if (banner) banner.classList.add('hidden');
+        return;
+      }
+
+      if (badge) {
+        badge.textContent = String(dueItems.length);
+        badge.classList.remove('hidden');
+      }
+
+      if (headingEl) {
+        headingEl.textContent =
+          currentSession.role === 'caller'
+            ? `${currentSession.callerName}, you have ${dueItems.length} follow-up / 2-month reassignment alert(s)!`
+            : `${dueItems.length} follow-up / 2-month reassignment alert(s) active across team`;
+      }
+
+      if (listEl) {
+        listEl.innerHTML = dueItems
+          .map(
+            item => `
+          <div class="rounded-xl bg-white border border-amber-200 p-3 flex items-center justify-between gap-2.5">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="text-xs font-extrabold text-slate-900 truncate">${esc(item.contactName)}</span>
+                <span class="font-mono text-[11px] font-bold text-indigo-700">(${esc(item.contactId)})</span>
+                <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${item.type === 'reassigned' ? 'bg-purple-100 text-purple-800' : 'bg-amber-100 text-amber-800'}">${esc(item.badgeText)}</span>
+              </div>
+              <div class="text-[11px] text-slate-600 mt-0.5">
+                Phone: <span class="font-mono">${esc(item.phone || '—')}</span> &bull; ${esc(item.subText)}
+              </div>
+            </div>
+            <button
+              type="button"
+              onclick="openContactDetailsFromReminder('${esc(item.contactId)}')"
+              class="px-3 py-1.5 rounded-lg text-[11px] font-extrabold bg-indigo-600 hover:bg-indigo-700 text-white shrink-0 cursor-pointer"
+            >
+              Open Details
+            </button>
+          </div>
+        `
+          )
+          .join('');
+      }
+
+      if (banner) banner.classList.remove('hidden');
+
+      if (triggerBrowserPopups) {
+        fireNativeDeviceNotifications(dueItems);
+      }
+    }
+
+    function toggleDueNotificationsDrawer() {
+      const banner = document.getElementById('dueFollowUpBanner');
+      const dueItems = getDueFollowUpsForCurrentUser();
+      if (!dueItems.length) {
+        showAppToast('No overdue check-ups or 2-month reassignments right now.');
+        return;
+      }
+      banner.classList.toggle('hidden');
+    }
+
+    async function requestDeviceNotificationPermission() {
+      if (typeof Notification === 'undefined') {
+        showAppToast('This browser does not support system pop-up notifications; in-app alerts remain active.');
+        return;
+      }
+      const perm = await Notification.requestPermission();
+      if (perm === 'granted') {
+        document.getElementById('enableDeviceNotifBtn').classList.add('hidden');
+        showAppToast('Phone/Desktop pop-up alerts enabled.');
+        fireNativeDeviceNotifications(getDueFollowUpsForCurrentUser());
+      }
+    }
+
+    function fireNativeDeviceNotifications(dueItems) {
+      if (typeof Notification === 'undefined' || Notification.permission !== 'granted') return;
+      let notifiedMap = {};
+      try {
+        notifiedMap = JSON.parse(localStorage.getItem(STORAGE_NOTIFIED_KEY) || '{}');
+      } catch (e) {}
+
+      const todayIso = getTodayIsoLocal();
+      dueItems.forEach(item => {
+        const key = `${item.type}_${item.contactId}_${todayIso}`;
+        if (notifiedMap[key]) return;
+        notifiedMap[key] = true;
+
+        try {
+          const title =
+            item.type === 'reassigned'
+              ? `2-Month Reassigned: ${item.contactName}`
+              : `DOXA Follow-Up Due: ${item.contactName}`;
+          const notif = new Notification(title, {
+            body: `${item.subText}. Tap to open ${item.contactName} (${item.contactId}).`,
+            tag: key,
+          });
+          notif.onclick = function () {
+            window.focus();
+            openContactDetailsFromReminder(item.contactId);
+            notif.close();
+          };
+        } catch (err) {}
+      });
+
+      try {
+        localStorage.setItem(STORAGE_NOTIFIED_KEY, JSON.stringify(notifiedMap));
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // ADMIN ASSIGNMENT, ADD CONTACT, CODES & REAL-TIME SYNC HELPERS
+    // =========================================================================
+    async function adminAssignContact() {
+      if (!currentSession || currentSession.role !== 'creator') return;
+      const cid = document.getElementById('adminAssignContactSelect').value;
+      const newCaller = document.getElementById('adminAssignCallerSelect').value;
+      const contact = directoryContacts.find(c => c.contactId === cid);
+      if (!contact) return;
+
+      contact.assignedCaller = newCaller;
+      contact.lastUpdatedAt = `${getTodayIsoLocal()} ${getCurrentTimeLocal24()}`;
+      persistDirectoryLocal();
+      enqueueContactSync(contact);
+      recordLocalDeviceHeartbeat(`Assigned ${contact.contactName} to ${newCaller}`, cid);
+      renderLeadershipViews();
+      showAppToast(`Assigned ${contact.contactName} (${cid}) to ${newCaller}.`);
+      await flushPendingSyncQueue();
+    }
+
+    function checkAdminNewPhoneDuplicate() {
+      const inputEl = document.getElementById('adminNewPhone');
+      const alertEl = document.getElementById('adminDuplicatePhoneAlert');
+      const submitBtn = document.getElementById('adminAddContactSubmitBtn');
+      const digits = normalizePhoneDigits(inputEl.value);
+
+      if (digits.length < 7) {
+        alertEl.classList.add('hidden');
+        alertEl.innerHTML = '';
+        if (submitBtn) submitBtn.disabled = false;
+        return null;
+      }
+
+      const match = directoryContacts.find(
+        c => !deletedContactIds.has(String(c.contactId || '').toUpperCase()) && normalizePhoneDigits(c.phone) === digits
+      );
+      if (match) {
+        const shownPhone = displayPhoneNumber(match.phone);
+        alertEl.classList.remove('hidden');
+        alertEl.innerHTML = `<div class="font-extrabold text-rose-800">Duplicate Phone Blocked: ${esc(shownPhone)} belongs to ${esc(match.contactName)} (${esc(match.contactId)}). Please crosscheck.</div>`;
+        if (submitBtn) submitBtn.disabled = true;
+        return match;
+      }
+
+      alertEl.classList.add('hidden');
+      alertEl.innerHTML = '';
+      if (submitBtn) submitBtn.disabled = false;
+      return null;
+    }
+
+    async function adminAddNewContact(e) {
+      e.preventDefault();
+      if (!currentSession || currentSession.role !== 'creator') return;
+      const phone = displayPhoneNumber(document.getElementById('adminNewPhone').value.trim());
+      const name = document.getElementById('adminNewName').value.trim();
+      const cat = document.getElementById('adminNewCategory').value;
+      const pool = document.getElementById('adminNewPool').value;
+      const evType = cat === 'Evangelism' ? (document.getElementById('adminNewEvType').value || 'One-on-One / Personal') : '';
+      const salvationStatus = cat === 'Evangelism' ? (document.getElementById('adminNewSalvation').value || 'Uncertain') : '';
+      const notes = (document.getElementById('adminNewNotes').value || '').trim();
+
+      if (checkAdminNewPhoneDuplicate()) return;
+
+      const cid = generateUniqueContactId();
+      const todayIso = getTodayIsoLocal();
+      const stamp = `${todayIso} ${getCurrentTimeLocal24()}`;
+      const history = [];
+      if (notes || cat === 'Evangelism') {
+        history.push({
+          reportId: `R-ADM-${Date.now().toString(36).toUpperCase()}`,
+          date: todayIso,
+          timestamp: stamp,
+          caller: pool === 'Shared / Team Pool' ? 'Admin' : pool,
+          category: cat,
+          evangelismType: evType,
+          salvationStatus,
+          outcome: cat === 'Evangelism' ? 'Evangelism Outreach' : 'Follow-Up Needed',
+          promised: 'Unsure',
+          attended: 'Pending',
+          serviceDate: '',
+          notes: notes || `${cat} contact added by Admin.`,
+        });
+      }
+
+      const newContact = {
+        contactId: cid,
+        contactName: name,
+        phone,
+        category: cat,
+        evangelismType: evType,
+        salvationStatus,
+        assignedCaller: pool,
+        lastUpdatedAt: stamp,
+        autoReassignedDate: '',
+        history,
+      };
+      directoryContacts.push(newContact);
+      persistDirectoryLocal();
+      enqueueContactSync(newContact);
+      recordLocalDeviceHeartbeat(`Admin Added: ${name}`, cid);
+      renderLeadershipViews();
+
+      document.getElementById('adminNewPhone').value = '';
+      document.getElementById('adminNewName').value = '';
+      document.getElementById('adminNewNotes').value = '';
+      document.getElementById('adminNewCid').value = generateUniqueContactId();
+      checkAdminNewPhoneDuplicate();
+      showAppToast(`Added ${name} (${cid}) under ${cat} and assigned to ${pool}.`);
+      await flushPendingSyncQueue();
+    }
+
+    function adminSaveBackendUrl() {
+      if (!currentSession || currentSession.role !== 'creator') return;
+      const entered = (document.getElementById('adminBackendUrlInput').value || '').trim();
+      backendUrl = entered || DEFAULT_BACKEND_URL;
+      document.getElementById('adminBackendUrlInput').value = backendUrl;
+      try {
+        localStorage.setItem(STORAGE_BACKEND_KEY, backendUrl);
+      } catch (e) {}
+      showAppToast('Saved hidden sheets backend URL.');
+      syncFromBackend(true);
+    }
+
+    function toggleAccessCodesModal(open) {
+      if (!currentSession || currentSession.role !== 'creator') return;
+      const modal = document.getElementById('accessCodesModal');
+      if (!open) {
+        modal.classList.add('hidden');
+        return;
+      }
+      document.getElementById('accessCodesEditorList').innerHTML = accessCodes
+        .map(
+          (item, idx) => `
+        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+          <span class="text-xs font-bold text-slate-800">${esc(item.label)}</span>
+          <input data-code-idx="${idx}" type="text" value="${esc(item.code)}" class="w-40 rounded-lg border border-slate-300 px-2.5 py-1 text-xs font-mono font-bold uppercase text-right" />
+        </div>
+      `
+        )
+        .join('');
+      modal.classList.remove('hidden');
+    }
+
+    function saveCustomAccessCodes() {
+      if (!currentSession || currentSession.role !== 'creator') return;
+      const inputs = document.querySelectorAll('[data-code-idx]');
+      inputs.forEach(inp => {
+        const idx = Number(inp.getAttribute('data-code-idx'));
+        const val = inp.value.trim().toUpperCase();
+        if (val && accessCodes[idx]) accessCodes[idx].code = val;
+      });
+      try {
+        localStorage.setItem(STORAGE_CODES_KEY, JSON.stringify(accessCodes));
+      } catch (e) {}
+      toggleAccessCodesModal(false);
+      showAppToast('Updated team access codes.');
+    }
+
+    function enqueueContactSync(contactObj) {
+      if (!contactObj || !contactObj.contactId) return;
+      const cid = String(contactObj.contactId).trim().toUpperCase();
+      pendingWriteQueue = pendingWriteQueue.filter(
+        q => !(q.action === 'upsert' && q.payload && String(q.payload.contactId || '').toUpperCase() === cid)
+      );
+      pendingWriteQueue.push({
+        queueId: 'Q-' + Date.now() + '-' + Math.floor(Math.random() * 10000),
+        action: 'upsert',
+        deviceId: getFullDeviceId(),
+        actorName: currentSession ? (currentSession.callerName || currentSession.label || currentSession.role) : 'Unknown',
+        payload: JSON.parse(JSON.stringify(contactObj)),
+      });
+      saveSyncMetaLocal();
+    }
+
+    function getFullDeviceId() {
+      const rolePrefix = currentSession
+        ? (currentSession.callerName || currentSession.role || 'USR').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6)
+        : 'GUEST';
+      return `DEV-${rolePrefix}-${deviceTag || 'DX1'}`;
+    }
+
+    function recordLocalDeviceHeartbeat(lastAction, contactId) {
+      const devId = getFullDeviceId();
+      const actor = currentSession ? (currentSession.callerName || currentSession.label || 'User') : 'Guest';
+      const nowIso = new Date().toISOString();
+      const devicePayload = {
+        deviceId: devId,
+        callerName: actor,
+        status: 'ONLINE',
+        lastAction: lastAction || 'Active in workspace',
+        contactId: contactId || '',
+        clientTimestamp: nowIso,
+        updatedMs: Date.now()
+      };
+      liveDeviceStates.set(devId, devicePayload);
+      renderLiveDeviceMonitor();
+      pushDeviceActivityDirectToFirestore(devicePayload);
+    }
+
+    async function pushDeviceActivityDirectToFirestore(devicePayload) {
+      if (!firestoreDbInstance || !firestoreSdkHelpers || !devicePayload) return;
+      try {
+        const { doc, setDoc, serverTimestamp } = firestoreSdkHelpers;
+        const safeId = String(devicePayload.deviceId || 'DEV-UNKNOWN').replace(/[^A-Z0-9_-]/g, '_');
+        await setDoc(
+          doc(firestoreDbInstance, 'device_activity', safeId),
+          {
+            deviceId: safeId,
+            callerName: String(devicePayload.callerName || 'User'),
+            status: 'ONLINE',
+            lastAction: String(devicePayload.lastAction || 'Active'),
+            contactId: String(devicePayload.contactId || ''),
+            clientTimestamp: String(devicePayload.clientTimestamp || new Date().toISOString()),
+            updatedAt: serverTimestamp()
+          },
+          { merge: true }
+        );
+      } catch (err) {
+        console.warn('Direct device heartbeat write failed:', err);
+      }
+    }
+
+    async function pushContactDirectToFirestore(contactObj) {
+      if (!firestoreDbInstance || !firestoreSdkHelpers || !contactObj || !contactObj.contactId) return;
+      try {
+        const { doc, setDoc, serverTimestamp } = firestoreSdkHelpers;
+        const cid = String(contactObj.contactId).trim().toUpperCase();
+        await setDoc(
+          doc(firestoreDbInstance, 'doxa_contacts', cid),
+          {
+            contactId: cid,
+            contactName: String(contactObj.contactName || ''),
+            phone: displayPhoneNumber(contactObj.phone || ''),
+            category: String(contactObj.category || 'First Timer'),
+            evangelismType: String(contactObj.evangelismType || ''),
+            salvationStatus: String(contactObj.salvationStatus || ''),
+            assignedCaller: String(contactObj.assignedCaller || 'Shared / Team Pool'),
+            lastUpdatedAt: String(contactObj.lastUpdatedAt || new Date().toISOString()),
+            autoReassignedDate: String(contactObj.autoReassignedDate || ''),
+            historyJson: JSON.stringify(deduplicateHistoryEntries(contactObj.history)),
+            deleted: false,
+            updatedAt: serverTimestamp()
+          },
+          { merge: true }
+        );
+      } catch (err) {
+        console.warn('Direct contact write to Firestore failed:', err);
+      }
+    }
+
+    async function markContactDeletedDirectInFirestore(contactId) {
+      if (!firestoreDbInstance || !firestoreSdkHelpers || !contactId) return;
+      try {
+        const { doc, setDoc, serverTimestamp } = firestoreSdkHelpers;
+        const cid = String(contactId).trim().toUpperCase();
+        await setDoc(
+          doc(firestoreDbInstance, 'doxa_contacts', cid),
+          {
+            contactId: cid,
+            deleted: true,
+            updatedAt: serverTimestamp()
+          },
+          { merge: true }
+        );
+      } catch (err) {
+        console.warn('Direct delete write to Firestore failed:', err);
+      }
+    }
+
+    function renderLiveDeviceMonitor() {
+      const grid = document.getElementById('liveDeviceMonitorGrid');
+      const badge = document.getElementById('liveDevicesStatusBadge');
+      if (!grid || !badge) return;
+
+      const list = Array.from(liveDeviceStates.values())
+        .sort((a, b) => (b.updatedMs || 0) - (a.updatedMs || 0))
+        .slice(0, 30);
+
+      const nowMs = Date.now();
+      let onlineCount = 0;
+
+      if (!list.length) {
+        grid.innerHTML = '<div class="col-span-full text-xs text-slate-500 py-2">Waiting for device activity signals...</div>';
+        return;
+      }
+
+      grid.innerHTML = list
+        .map(dev => {
+          const updatedMs = dev.updatedMs || Date.parse(dev.clientTimestamp || '') || 0;
+          const isOnline = updatedMs > 0 && nowMs - updatedMs <= 180000;
+          if (isOnline) onlineCount++;
+          const timeStr = updatedMs
+            ? new Date(updatedMs).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })
+            : '—';
+          return `
+            <div class="p-3 rounded-xl border ${isOnline ? 'border-emerald-200 bg-emerald-50/40' : 'border-slate-200 bg-slate-50'} space-y-1">
+              <div class="flex items-center justify-between gap-1.5">
+                <span class="font-mono text-[11px] font-extrabold text-indigo-700 truncate">${esc(dev.deviceId)}</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${isOnline ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-700'}">
+                  ${isOnline ? 'ONLINE' : 'IDLE'}
+                </span>
+              </div>
+              <div class="text-xs font-extrabold text-slate-900">${esc(dev.callerName || 'Caller')}</div>
+              <div class="text-[11px] text-slate-600 truncate">${esc(dev.lastAction || 'Synced')}</div>
+              <div class="text-[10px] text-slate-400 flex justify-between pt-1 border-t border-slate-200/70">
+                <span>${dev.contactId ? 'ID: ' + esc(dev.contactId) : ''}</span>
+                <span>${timeStr}</span>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      const isConfigured = FIREBASE_CONFIG && FIREBASE_CONFIG.apiKey && !FIREBASE_CONFIG.apiKey.startsWith('YOUR_');
+      badge.className = isConfigured
+        ? 'px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-200'
+        : 'px-3 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-900 border border-amber-200';
+      badge.textContent = isConfigured
+        ? `Live Stream: ${onlineCount} / ${list.length} Active`
+        : `${onlineCount} Local Device(s) • Paste Firebase Config for Multi-Device Stream`;
+    }
+
+    async function initFirestoreRealtimeListeners() {
+      renderLiveDeviceMonitor();
+      if (!FIREBASE_CONFIG || !FIREBASE_CONFIG.apiKey || FIREBASE_CONFIG.apiKey.startsWith('YOUR_')) {
+        return;
+      }
+      if (firestoreUnsubscribeDevices) return;
+
+      try {
+        const [{ initializeApp, getApps }, { getFirestore, collection, doc, setDoc, serverTimestamp, query, orderBy, limit, onSnapshot }] = await Promise.all([
+          import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js'),
+          import('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js')
+        ]);
+
+        const fbApp = getApps().length ? getApps()[0] : initializeApp(FIREBASE_CONFIG);
+        const db = getFirestore(fbApp);
+        firestoreDbInstance = db;
+        firestoreSdkHelpers = { doc, setDoc, serverTimestamp };
+
+        // Immediately broadcast this device's online heartbeat & sync local contacts to Firestore
+        recordLocalDeviceHeartbeat('Connected to Live Stream', '');
+        directoryContacts.forEach(c => {
+          if (!deletedContactIds.has(String(c.contactId || '').toUpperCase())) {
+            pushContactDirectToFirestore(c);
+          }
+        });
+
+        const devQuery = query(collection(db, 'device_activity'), orderBy('updatedAt', 'desc'), limit(30));
+        firestoreUnsubscribeDevices = onSnapshot(
+          devQuery,
+          snapshot => {
+            snapshot.forEach(docSnap => {
+              const d = docSnap.data() || {};
+              const updatedMs = d.updatedAt && typeof d.updatedAt.toMillis === 'function'
+                ? d.updatedAt.toMillis()
+                : Date.parse(d.clientTimestamp || '') || Date.now();
+              liveDeviceStates.set(docSnap.id, {
+                deviceId: d.deviceId || docSnap.id,
+                callerName: d.callerName || 'Unknown',
+                status: d.status || 'ONLINE',
+                lastAction: d.lastAction || 'Synced',
+                contactId: d.contactId || '',
+                clientTimestamp: d.clientTimestamp || '',
+                updatedMs
+              });
+            });
+            renderLiveDeviceMonitor();
+          },
+          err => {
+            const badge = document.getElementById('liveDevicesStatusBadge');
+            if (badge) {
+              badge.className = 'px-3 py-1 rounded-full text-xs font-extrabold bg-rose-100 text-rose-800 border border-rose-200';
+              badge.textContent = 'Firestore Rules Blocked — Enable Read/Write in Firebase Console';
+            }
+            console.error('Firestore device stream error:', err);
+          }
+        );
+
+        const contactsCol = collection(db, 'doxa_contacts');
+        firestoreUnsubscribeContacts = onSnapshot(
+          contactsCol,
+          snapshot => {
+            let changed = false;
+            snapshot.docChanges().forEach(change => {
+              const sc = change.doc.data() || {};
+              const sid = String(sc.contactId || change.doc.id || '').trim().toUpperCase();
+              if (!sid) return;
+
+              if (change.type === 'removed' || sc.deleted === true) {
+                deletedContactIds.add(sid);
+                const beforeLen = directoryContacts.length;
+                directoryContacts = directoryContacts.filter(c => String(c.contactId || '').toUpperCase() !== sid);
+                if (directoryContacts.length !== beforeLen) changed = true;
+                return;
+              }
+
+              if (deletedContactIds.has(sid)) return;
+              let parsedHist = [];
+              try {
+                parsedHist = typeof sc.historyJson === 'string' ? JSON.parse(sc.historyJson) : (Array.isArray(sc.history) ? sc.history : []);
+              } catch (e) {}
+
+              const idx = directoryContacts.findIndex(c => String(c.contactId || '').toUpperCase() === sid);
+              if (idx === -1) {
+                directoryContacts.push({
+                  contactId: sid,
+                  contactName: sc.contactName || '',
+                  phone: displayPhoneNumber(sc.phone || ''),
+                  category: sc.category || 'First Timer',
+                  evangelismType: sc.evangelismType || '',
+                  salvationStatus: sc.salvationStatus || '',
+                  assignedCaller: sc.assignedCaller || 'Shared / Team Pool',
+                  lastUpdatedAt: sc.lastUpdatedAt || '',
+                  autoReassignedDate: sc.autoReassignedDate || '',
+                  history: deduplicateHistoryEntries(parsedHist)
+                });
+                changed = true;
+              } else {
+                const target = directoryContacts[idx];
+                target.contactName = sc.contactName || target.contactName;
+                target.phone = displayPhoneNumber(sc.phone || target.phone);
+                target.category = sc.category || target.category;
+                target.evangelismType = sc.evangelismType || target.evangelismType;
+                target.salvationStatus = sc.salvationStatus || target.salvationStatus;
+                target.assignedCaller = sc.assignedCaller || target.assignedCaller;
+                target.lastUpdatedAt = sc.lastUpdatedAt || target.lastUpdatedAt;
+                target.autoReassignedDate = sc.autoReassignedDate || target.autoReassignedDate;
+                target.history = deduplicateHistoryEntries([...(target.history || []), ...parsedHist]);
+                changed = true;
+              }
+            });
+
+            if (changed) {
+              persistDirectoryLocal();
+              saveSyncMetaLocal();
+              if (currentSession && currentSession.role === 'caller') renderCallerViews();
+              else if (currentSession) renderLeadershipViews();
+              evaluateNextDayFollowUpReminders(false);
+            }
+          },
+          err => {
+            console.error('Firestore contacts stream error:', err);
+          }
+        );
+      } catch (err) {
+        console.warn('Firestore listener initialization skipped:', err);
+      }
+    }
+
+    function startConcurrentBackgroundSync() {
+      if (autoSyncTimer) clearInterval(autoSyncTimer);
+      const jitterMs = 100 + Math.floor(Math.random() * 350);
+      setTimeout(() => syncFromBackend(false), jitterMs);
+      autoSyncTimer = setInterval(() => {
+        if (currentSession) {
+          recordLocalDeviceHeartbeat('Online', '');
+          syncFromBackend(false);
+        }
+      }, 4000);
+    }
+
+    function fetchDirectoryViaJsonp(baseUrl) {
+      return new Promise((resolve, reject) => {
+        const cbName = 'doxaJsonpCb_' + Date.now() + '_' + Math.floor(Math.random() * 100000);
+        const sep = baseUrl.includes('?') ? '&' : '?';
+        const script = document.createElement('script');
+        let settled = false;
+
+        const cleanup = () => {
+          if (settled) return;
+          settled = true;
+          try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+          try { script.remove(); } catch (e) {}
+        };
+
+        const timer = setTimeout(() => { cleanup(); reject(new Error('JSONP timeout')); }, 8000);
+        window[cbName] = data => { clearTimeout(timer); cleanup(); resolve(data); };
+        script.onerror = () => { clearTimeout(timer); cleanup(); reject(new Error('JSONP load error')); };
+        script.src = `${baseUrl}${sep}action=directory&callback=${cbName}&_=${Date.now()}`;
+        document.head.appendChild(script);
+      });
+    }
+
+    async function syncFromBackend(showToast) {
+      const targetUrl = (backendUrl || DEFAULT_BACKEND_URL || '').trim();
+      if (!targetUrl || isSyncInFlight) return;
+      isSyncInFlight = true;
+
+      try {
+        await flushPendingSyncQueue();
+
+        let data = null;
+        try {
+          const sep = targetUrl.includes('?') ? '&' : '?';
+          const controller = new AbortController();
+          const timeoutId = setTimeout(() => controller.abort(), 7000);
+          const res = await fetch(`${targetUrl}${sep}action=directory&_=${Date.now()}`, { cache: 'no-store', signal: controller.signal });
+          clearTimeout(timeoutId);
+          data = await res.json();
+        } catch (fetchErr) {
+          data = await fetchDirectoryViaJsonp(targetUrl);
+        }
+
+        if (data && data.ok && Array.isArray(data.contacts)) {
+          if (Array.isArray(data.deletedIds)) {
+            data.deletedIds.forEach(id => deletedContactIds.add(String(id || '').toUpperCase()));
+          }
+
+          const serverContacts = data.contacts.filter(
+            sc => !deletedContactIds.has(String(sc.contactId || '').trim().toUpperCase())
+          );
+
+          const serverById = new Map();
+          const serverByPhone = new Map();
+          serverContacts.forEach(sc => {
+            const sid = String(sc.contactId || '').trim().toUpperCase();
+            if (sid) serverById.set(sid, sc);
+            const sphone = normalizePhoneDigits(sc.phone || '');
+            if (sphone.length >= 7) serverByPhone.set(sphone, sc);
+          });
+
+          const defaultSeedIds = new Set(['CID-001', 'CID-002', 'CID-003', 'CID-004', 'CID-005']);
+          let queuedLocalPush = false;
+
+          directoryContacts.forEach(lc => {
+            const lcid = String(lc.contactId || '').trim().toUpperCase();
+            if (deletedContactIds.has(lcid)) return;
+            const lphone = normalizePhoneDigits(lc.phone || '');
+            const matchedServer = serverById.get(lcid) || (lphone.length >= 7 ? serverByPhone.get(lphone) : null);
+
+            if (!matchedServer) {
+              if (!defaultSeedIds.has(lcid) || (Array.isArray(lc.history) && lc.history.length > 2)) {
+                enqueueContactSync(lc);
+                queuedLocalPush = true;
+              }
+            } else {
+              const localHist = deduplicateHistoryEntries(lc.history);
+              const serverHist = deduplicateHistoryEntries(matchedServer.history);
+              if (localHist.length > serverHist.length) {
+                enqueueContactSync(lc);
+                queuedLocalPush = true;
+              }
+            }
+          });
+
+          if (queuedLocalPush) {
+            await flushPendingSyncQueue();
+          }
+
+          const mergedMap = new Map();
+          serverContacts.forEach(sc => {
+            const sid = String(sc.contactId || '').trim().toUpperCase();
+            mergedMap.set(sid, {
+              contactId: sid,
+              contactName: sc.contactName || sc.fullName || '',
+              phone: displayPhoneNumber(sc.phone || ''),
+              category: sc.category || 'First Timer',
+              evangelismType: sc.evangelismType || '',
+              salvationStatus: sc.salvationStatus || '',
+              assignedCaller: sc.assignedCaller || sc.pool || 'Shared / Team Pool',
+              lastUpdatedAt: sc.lastUpdatedAt || '',
+              autoReassignedDate: sc.autoReassignedDate || '',
+              history: deduplicateHistoryEntries(sc.history),
+            });
+          });
+
+          directoryContacts.forEach(lc => {
+            const lcid = String(lc.contactId || '').trim().toUpperCase();
+            if (deletedContactIds.has(lcid)) return;
+            if (!mergedMap.has(lcid)) {
+              mergedMap.set(lcid, lc);
+            } else {
+              const target = mergedMap.get(lcid);
+              target.history = deduplicateHistoryEntries([...(target.history || []), ...(lc.history || [])]);
+            }
+          });
+
+          if (mergedMap.size > 0) {
+            directoryContacts = Array.from(mergedMap.values());
+          }
+
+          saveSyncMetaLocal();
+          runTwoMonthAutoReassignmentSweep();
+          persistDirectoryLocal();
+          if (currentSession && currentSession.role === 'caller') renderCallerViews();
+          else if (currentSession) renderLeadershipViews();
+          evaluateNextDayFollowUpReminders(false);
+          if (showToast) showAppToast('Synced latest Evangelism & First Timer records across all devices.');
+        }
+      } catch (err) {
+        if (showToast) showAppToast('Showing saved records — will retry background sync automatically.');
+      } finally {
+        isSyncInFlight = false;
+      }
+    }
+
+    function generateUniqueContactId() {
+      const tag = deviceTag || 'DX';
+      const ts = Date.now().toString(36).toUpperCase().slice(-5);
+      const rand = Math.random().toString(36).substring(2, 6).toUpperCase();
+      let candidate = `CID-${tag}-${ts}-${rand}`;
+      while (directoryContacts.some(c => String(c.contactId || '').trim().toUpperCase() === candidate)) {
+        candidate = `CID-${tag}-${ts}-${Math.random().toString(36).substring(2, 6).toUpperCase()}`;
+      }
+      return candidate;
+    }
+
+    function getContactStats(c) {
+      const hist = deduplicateHistoryEntries(c.history);
+      const latest = hist[hist.length - 1] || {};
+      const promised = hist.filter(h => (h.promised || h.promisedToAttend) === 'Yes').length;
+      const attended = hist.filter(h => (h.attended || h.attendedService) === 'Yes').length;
+      const isChronic = promised >= 2 && attended === 0;
+      return {
+        lastCaller: latest.caller || latest.callerName || '—',
+        lastDate: latest.date || latest.callDateTime || latest.timestamp || '—',
+        lastNotes: latest.notes || 'No past notes yet.',
+        callsCount: hist.length,
+        promised,
+        attended,
+        isChronic,
+      };
+    }
+
+    function deduplicateHistoryEntries(entries) {
+      if (!Array.isArray(entries)) return [];
+      const seenContent = new Set();
+      const seenReportIds = new Set();
+      const unique = [];
+      entries.forEach(item => {
+        const rid = String(item.reportId || '').trim().toUpperCase();
+        const callerKey = String(item.caller || item.callerName || '').trim().toLowerCase();
+        const dateKey = extractIsoDateOnly(item.date || item.callDateTime || item.timestamp);
+        const outcomeKey = String(item.outcome || item.callOutcome || '').trim().toLowerCase();
+        const promisedKey = String(item.promised || item.promisedToAttend || '').trim().toLowerCase();
+        const attendedKey = String(item.attended || item.attendedService || '').trim().toLowerCase();
+        const notesKey = String(item.notes || '').trim().toLowerCase();
+        const contentSig = `SIG:${callerKey}|${dateKey}|${outcomeKey}|${promisedKey}|${attendedKey}|${notesKey}`;
+
+        if (rid && seenReportIds.has(rid)) return;
+        if (seenContent.has(contentSig)) return;
+
+        if (rid) seenReportIds.add(rid);
+        seenContent.add(contentSig);
+        unique.push(item);
+      });
+      return unique;
+    }
+
+    function extractIsoDateOnly(rawVal) {
+      const m = String(rawVal || '').match(/(\d{4}-\d{2}-\d{2})/);
+      return m ? m[1] : '';
+    }
+
+    function getNextSundayAfterDate(isoDateStr) {
+      const clean = extractIsoDateOnly(isoDateStr);
+      if (!clean) return '';
+      const parts = clean.split('-').map(Number);
+      const d = new Date(parts[0], parts[1] - 1, parts[2]);
+      if (isNaN(d.getTime())) return '';
+      const day = d.getDay();
+      const daysUntilSunday = day === 0 ? 0 : 7 - day;
+      d.setDate(d.getDate() + daysUntilSunday);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function addDaysIso(isoDateStr, daysToAdd) {
+      const clean = extractIsoDateOnly(isoDateStr);
+      if (!clean) return '';
+      const parts = clean.split('-').map(Number);
+      const d = new Date(parts[0], parts[1] - 1, parts[2]);
+      if (isNaN(d.getTime())) return '';
+      d.setDate(d.getDate() + daysToAdd);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function getTodayIsoLocal() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    }
+
+    function getCurrentTimeLocal24() {
+      const now = new Date();
+      return `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
+    }
+
+    function formatDisplayDateTime(rawDateOrStamp, fallbackDate) {
+      const src = String(rawDateOrStamp || fallbackDate || '').trim().replace(/^'+/, '');
+      if (!src) return '—';
+      const dtMatch = src.match(/^(\d{4}-\d{2}-\d{2})[T\s](\d{2}):(\d{2})/);
+      if (dtMatch) {
+        const datePart = dtMatch[1];
+        let hours = parseInt(dtMatch[2], 10);
+        const mins = dtMatch[3];
+        const ampm = hours >= 12 ? 'PM' : 'AM';
+        hours = hours % 12 || 12;
+        return `${datePart} • ${hours}:${mins} ${ampm}`;
+      }
+      return src;
+    }
+
+    function checkUrlDeepLinkContact() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const cid = (params.get('contact') || '').trim();
+        if (cid) openContactDetailsFromReminder(cid);
+      } catch (e) {}
+    }
+
+    function persistDirectoryLocal() {
+      try {
+        localStorage.setItem(STORAGE_DATA_KEY, JSON.stringify(directoryContacts));
+      } catch (e) {}
+    }
+
+    function saveSyncMetaLocal() {
+      try {
+        localStorage.setItem(STORAGE_DELETED_KEY, JSON.stringify(Array.from(deletedContactIds)));
+        localStorage.setItem(STORAGE_QUEUE_KEY, JSON.stringify(pendingWriteQueue));
+      } catch (e) {}
+    }
+
+    async function flushPendingSyncQueue() {
+      const targetUrl = (backendUrl || DEFAULT_BACKEND_URL || '').trim();
+      if (!Array.isArray(pendingWriteQueue) || pendingWriteQueue.length === 0) return;
+
+      const batchToSend = pendingWriteQueue.slice(0, 10);
+      const sentIds = new Set(batchToSend.map(item => item.queueId));
+
+      // 1. Immediately push every queued item directly to Cloud Firestore for sub-second Admin updates
+      for (const item of batchToSend) {
+        if (item.action === 'upsert' && item.payload) {
+          await pushContactDirectToFirestore(item.payload);
+        } else if (item.action === 'delete' && item.contactId) {
+          await markContactDeletedDirectInFirestore(item.contactId);
+        }
+      }
+
+      if (!targetUrl) {
+        pendingWriteQueue = pendingWriteQueue.filter(item => !sentIds.has(item.queueId));
+        saveSyncMetaLocal();
+        return;
+      }
+
+      try {
+        await fetch(targetUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'batchSync', items: batchToSend })
+        });
+      } catch (err) {
+        const sep = targetUrl.includes('?') ? '&' : '?';
+        const encoded = encodeURIComponent(JSON.stringify(batchToSend));
+        if (encoded.length < 3500) {
+          await sendViaHiddenIframe(`${targetUrl}${sep}action=batchSyncGet&payload=${encoded}&_=${Date.now()}`);
+        } else {
+          return;
+        }
+      }
+
+      pendingWriteQueue = pendingWriteQueue.filter(item => !sentIds.has(item.queueId));
+      saveSyncMetaLocal();
+    }
+
+    function showAppToast(msg) {
+      document.getElementById('appToastText').textContent = msg;
+      document.getElementById('appToastBanner').classList.remove('hidden');
+    }
+
+    function hideAppToast() {
+      document.getElementById('appToastBanner').classList.add('hidden');
+    }
+
+    function esc(s) {
+      return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      try {
+        let savedTag = localStorage.getItem(STORAGE_DEVICE_TAG_KEY);
+        if (!savedTag) {
+          savedTag = Math.random().toString(36).substring(2, 5).toUpperCase();
+          localStorage.setItem(STORAGE_DEVICE_TAG_KEY, savedTag);
+        }
+        deviceTag = savedTag;
+
+        const savedDeleted = localStorage.getItem(STORAGE_DELETED_KEY);
+        if (savedDeleted) {
+          const arr = JSON.parse(savedDeleted);
+          if (Array.isArray(arr)) deletedContactIds = new Set(arr.map(x => String(x).toUpperCase()));
+        }
+
+        const savedQueue = localStorage.getItem(STORAGE_QUEUE_KEY);
+        if (savedQueue) {
+          const qArr = JSON.parse(savedQueue);
+          if (Array.isArray(qArr)) pendingWriteQueue = qArr;
+        }
+
+        const savedCodes = localStorage.getItem(STORAGE_CODES_KEY);
+        if (savedCodes) {
+          const parsed = JSON.parse(savedCodes);
+          if (Array.isArray(parsed) && parsed.length === DEFAULT_ACCESS_CODES.length) accessCodes = parsed;
+        }
+        backendUrl =
+          localStorage.getItem(STORAGE_BACKEND_KEY) ||
+          localStorage.getItem('doxaMissionsPortal_appsScriptUrl_v1') ||
+          DEFAULT_BACKEND_URL;
+        localStorage.setItem(STORAGE_BACKEND_KEY, backendUrl);
+        const savedDir = localStorage.getItem(STORAGE_DATA_KEY);
+        if (savedDir) {
+          const parsedDir = JSON.parse(savedDir);
+          if (Array.isArray(parsedDir) && parsedDir.length > 0) {
+            directoryContacts = parsedDir
+              .filter(c => !deletedContactIds.has(String(c.contactId || '').toUpperCase()))
+              .map(c => ({
+                ...c,
+                phone: displayPhoneNumber(c.phone || ''),
+                category: c.category || 'First Timer',
+              }));
+          }
+        }
+        const savedSess = sessionStorage.getItem(STORAGE_SESSION_KEY);
+        if (savedSess) {
+          const parsedSess = JSON.parse(savedSess);
+          if (parsedSess && parsedSess.code) {
+            currentSession = parsedSess;
+            activateWorkspaceForSession();
+          }
+        }
+      } catch (e) {}
+    });
+  </script>
+</body>
+</html>
